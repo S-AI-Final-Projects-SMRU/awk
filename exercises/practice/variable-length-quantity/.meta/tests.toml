@@ -11,12 +11,15 @@
 
 [35c9db2e-f781-4c52-b73b-8e76427defd0]
 description = "Encode a series of integers, producing a series of bytes. -> zero"
+comment = "test 'encode zero': strtonum/and/or/rshift/sprintf in do-while loop emit 00"
 
 [be44d299-a151-4604-a10e-d4b867f41540]
 description = "Encode a series of integers, producing a series of bytes. -> arbitrary single byte"
+comment = "test 'encode arbitrary single byte': strtonum/and/or/rshift/sprintf encode 40 in one byte"
 
 [890bc344-cb80-45af-b316-6806a6971e81]
 description = "Encode a series of integers, producing a series of bytes. -> asymmetric single byte"
+comment = "test 'encode asymmetric single byte': strtonum/and/or/rshift/sprintf encode 53 in one byte"
 
 [ea399615-d274-4af6-bbef-a1c23c9e1346]
 description = "Encode a series of integers, producing a series of bytes. -> largest single byte"
