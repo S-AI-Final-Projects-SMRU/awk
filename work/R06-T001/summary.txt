@@ -1,0 +1,63 @@
+R06-T001 Validation Evidence
+============================
+
+Tool Versions:
+  - gawk: GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+  - bats: Bats 1.14.0
+  - jq: jq-1.7.1-apple
+  - python: Python 3.14.7
+  - bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+
+tests.toml Counts:
+  - before: included=31, excluded=0, total=31
+  - after:  included=31, excluded=0, total=31
+
+Learner Stub Check (unmodified stub):
+  - matches_git_head=True, bats_returncode=1, passed=0, failed=32, has_unimplemented_message=True
+
+Bats Suite Counts (substituted reference):
+  - planned=32, ran=32, passed=32, failed=0, skipped=0
+
+Investigated UUID Results (action=encode):
+  - 35c9db2e-f781-4c52-b73b-8e76427defd0 (encode zero): input='00' expected='00' actual='00' rc=0 passed=True
+  - be44d299-a151-4604-a10e-d4b867f41540 (encode arbitrary single byte): input='40' expected='40' actual='40' rc=0 passed=True
+  - 890bc344-cb80-45af-b316-6806a6971e81 (encode asymmetric single byte): input='53' expected='53' actual='53' rc=0 passed=True
+
+bin/validate_one_exercise (in temporary copy):
+  - command: bin/validate_one_exercise exercises/practice/variable-length-quantity
+  - returncode: 0
+  - stdout: Processing variable-length-quantity
+1..32
+ok 1 encode zero
+ok 2 encode arbitrary single byte
+ok 3 encode asymmetric single byte
+ok 4 encode largest single byte
+ok 5 encode smallest double byte
+ok 6 encode arbitrary double byte
+ok 7 encode asymmetric double byte
+ok 8 encode largest double byte
+ok 9 encode smallest triple byte
+ok 10 encode arbitrary triple byte
+ok 11 encode asymmetric triple byte
+ok 12 encode largest triple byte
+ok 13 encode smallest quadruple byte
+ok 14 encode arbitrary quadruple byte
+ok 15 encode asymmetric quadruple byte
+ok 16 encode largest quadruple byte
+ok 17 encode smallest quintuple byte
+ok 18 encode arbitrary quintuple byte
+ok 19 encode asymmetric quintuple byte
+ok 20 encode maximum 32-bit integer input
+ok 21 encode two single-byte values
+ok 22 encode two multi-byte values
+ok 23 encode many multi-byte values
+ok 24 decode one byte
+ok 25 decode two bytes
+ok 26 decode three bytes
+ok 27 decode four bytes
+ok 28 decode maximum 32-bit integer
+ok 29 decode multiple values
+ok 30 decode incomplete sequence causes error
+ok 31 decode incomplete sequence causes error, even if value is zero
+ok 32 invalid subcommand
+  - stderr: (empty)

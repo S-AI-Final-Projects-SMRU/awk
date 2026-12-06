@@ -1,0 +1,74 @@
+{
+  "tool_versions": {
+    "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+    "bats": "Bats 1.14.0",
+    "jq": "jq-1.7.1-apple",
+    "python": "Python 3.14.7",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)"
+  },
+  "tests_toml_counts": {
+    "before": {
+      "included": 31,
+      "excluded": 0,
+      "total": 31
+    },
+    "after": {
+      "included": 31,
+      "excluded": 0,
+      "total": 31
+    }
+  },
+  "stub_check": {
+    "matches_git_head": true,
+    "bats_returncode": 1,
+    "bats_planned": 32,
+    "bats_passed": 0,
+    "bats_failed": 32,
+    "has_unimplemented_message": true
+  },
+  "bats_counts": {
+    "planned": 32,
+    "ran": 32,
+    "passed": 32,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "uuid": "35c9db2e-f781-4c52-b73b-8e76427defd0",
+      "test_name": "encode zero",
+      "action": "encode",
+      "input": "00",
+      "expected": "00",
+      "actual": "00",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "uuid": "be44d299-a151-4604-a10e-d4b867f41540",
+      "test_name": "encode arbitrary single byte",
+      "action": "encode",
+      "input": "40",
+      "expected": "40",
+      "actual": "40",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "uuid": "890bc344-cb80-45af-b316-6806a6971e81",
+      "test_name": "encode asymmetric single byte",
+      "action": "encode",
+      "input": "53",
+      "expected": "53",
+      "actual": "53",
+      "returncode": 0,
+      "passed": true
+    }
+  ],
+  "validate_one_exercise": {
+    "command": "bin/validate_one_exercise exercises/practice/variable-length-quantity",
+    "returncode": 0,
+    "stdout": "Processing variable-length-quantity\n1..32\nok 1 encode zero\nok 2 encode arbitrary single byte\nok 3 encode asymmetric single byte\nok 4 encode largest single byte\nok 5 encode smallest double byte\nok 6 encode arbitrary double byte\nok 7 encode asymmetric double byte\nok 8 encode largest double byte\nok 9 encode smallest triple byte\nok 10 encode arbitrary triple byte\nok 11 encode asymmetric triple byte\nok 12 encode largest triple byte\nok 13 encode smallest quadruple byte\nok 14 encode arbitrary quadruple byte\nok 15 encode asymmetric quadruple byte\nok 16 encode largest quadruple byte\nok 17 encode smallest quintuple byte\nok 18 encode arbitrary quintuple byte\nok 19 encode asymmetric quintuple byte\nok 20 encode maximum 32-bit integer input\nok 21 encode two single-byte values\nok 22 encode two multi-byte values\nok 23 encode many multi-byte values\nok 24 decode one byte\nok 25 decode two bytes\nok 26 decode three bytes\nok 27 decode four bytes\nok 28 decode maximum 32-bit integer\nok 29 decode multiple values\nok 30 decode incomplete sequence causes error\nok 31 decode incomplete sequence causes error, even if value is zero\nok 32 invalid subcommand\n",
+    "stderr": ""
+  }
+}
