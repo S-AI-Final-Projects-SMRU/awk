@@ -1,0 +1,44 @@
+R06-T003 House Mutation and Validation Evidence
+=============================================
+
+Tool Versions:
+  - python: Python 3.14.7
+  - gawk: GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+  - bats: Bats 1.14.0
+  - jq: jq-1.7.1-apple
+  - bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+
+tests.toml Counts:
+  - before: included=11, excluded=3, total=14
+  - after:  included=11, excluded=3, total=14
+
+Learner Stub Check:
+  - matches_git_head=True, bats_returncode=1, passed=0, failed=15, has_unimplemented_message=True
+
+Reference Solution Validation (in temporary copy):
+  - bats: planned=15, ran=15, passed=15, failed=0, skipped=0
+  - validate_one_exercise: command='bin/validate_one_exercise exercises/practice/house', rc=0, passed=15/15
+
+Mutation Experiments:
+  - overall_smallest_rejecting_input: start=2, end=2 (verse two - the malt that lay)
+
+  * verse_2_omit_in (verse 2, uuid=ebc825ac-6e2b-4a5e-9afd-95732191c8da):
+    - rejecting_test: verse two - the malt that lay
+    - smallest_input: start=2, end=2
+    - original_output: This is the malt that lay in the house that Jack built.
+    - mutated_output:  This is the malt that lay the house that Jack built.
+    - bats_result: rc=1, passed=4, failed=11, detected=True
+
+  * verse_3_wrong_verb (verse 3, uuid=1ed8bb0f-edb8-4bd1-b6d4-b64754fe4a60):
+    - rejecting_test: verse three - the rat that ate
+    - smallest_input: start=3, end=3
+    - original_output: This is the rat that ate the malt that lay in the house that Jack built.
+    - mutated_output:  This is the rat that killed the malt that lay in the house that Jack built.
+    - bats_result: rc=1, passed=5, failed=10, detected=True
+
+  * verse_6_omit_tossed (verse 6, uuid=6312dc6f-ab0a-40c9-8a55-8d4e582beac4):
+    - rejecting_test: verse six - the cow with the crumpled horn
+    - smallest_input: start=6, end=6
+    - original_output: This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.
+    - mutated_output:  This is the cow with the crumpled horn the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.
+    - bats_result: rc=1, passed=6, failed=9, detected=True
