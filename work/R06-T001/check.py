@@ -20,6 +20,28 @@ TARGET_CASES = [
 ]
 
 
+def preferred_env() -> dict[str, str]:
+    """Build environment with Homebrew bin paths first so bash 4+ is preferred."""
+    env = os.environ.copy()
+    path_parts = [p for p in env.get("PATH", "").split(os.pathsep) if p]
+    for prefix in ("/opt/homebrew/bin", "/usr/local/bin"):
+        if pathlib.Path(prefix).is_dir() and prefix not in path_parts:
+            path_parts.insert(0, prefix)
+        elif prefix in path_parts:
+            path_parts.remove(prefix)
+            path_parts.insert(0, prefix)
+    # Keep /opt/homebrew/bin ahead of /usr/local/bin if both exist.
+    ordered: list[str] = []
+    for p in ("/opt/homebrew/bin", "/usr/local/bin"):
+        if pathlib.Path(p).is_dir() and p not in ordered:
+            ordered.append(p)
+    for p in path_parts:
+        if p not in ordered:
+            ordered.append(p)
+    env["PATH"] = os.pathsep.join(ordered)
+    return env
+
+
 def load_paths(exercise_dir: pathlib.Path) -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
     """Resolve solution, test, and example paths from .meta/config.json."""
     config_path = exercise_dir / ".meta" / "config.json"
@@ -59,17 +81,18 @@ def count_tests_toml(tests_toml_path: pathlib.Path) -> dict[str, int]:
     return {"included": included, "excluded": excluded, "total": included + excluded}
 
 
-def get_tool_versions() -> dict[str, str]:
-    """Collect versions of gawk, bats, jq, and python via subprocesses."""
+def get_tool_versions(env: dict[str, str]) -> dict[str, str]:
+    """Collect versions of gawk, bats, jq, python, and bash via subprocesses."""
     commands = {
         "gawk": ["gawk", "--version"],
         "bats": ["bats", "--version"],
         "jq": ["jq", "--version"],
         "python": [sys.executable, "--version"],
+        "bash": ["bash", "--version"],
     }
     versions: dict[str, str] = {}
     for name, cmd in commands.items():
-        res = subprocess.run(cmd, text=True, capture_output=True)
+        res = subprocess.run(cmd, env=env, text=True, capture_output=True)
         if res.returncode != 0:
             raise RuntimeError(f"Failed to query {name} version: {res.stderr.strip()}")
         output = (res.stdout or res.stderr).strip().splitlines()
@@ -103,7 +126,7 @@ def run_checked(
 
 
 def parse_bats_tap(stdout: str) -> dict[str, int]:
-    """Parse Bats TAP output and assert test counts."""
+    """Parse Bats TAP output into plan and test counts."""
     lines = stdout.splitlines()
     plan_count = None
     for line in lines:
@@ -117,19 +140,70 @@ def parse_bats_tap(stdout: str) -> dict[str, int]:
     skipped_lines = [line for line in ok_lines if "# skip" in line]
     ran_count = len(ok_lines) + len(not_ok_lines)
 
-    if plan_count != 32 or ran_count != 32 or len(ok_lines) != 32 or not_ok_lines or skipped_lines:
-        raise RuntimeError(
-            f"Expected 32 passing non-skipped Bats tests, got plan={plan_count}, "
-            f"ran={ran_count}, ok={len(ok_lines)}, not_ok={len(not_ok_lines)}, "
-            f"skipped={len(skipped_lines)}\n{stdout}"
-        )
-
     return {
-        "planned": plan_count,
+        "planned": plan_count or 0,
         "ran": ran_count,
         "passed": len(ok_lines),
         "failed": len(not_ok_lines),
         "skipped": len(skipped_lines),
+    }
+
+
+def verify_unsolved_stub(
+    repo_root: pathlib.Path,
+    exercise_dir: pathlib.Path,
+    solution_rel: pathlib.Path,
+    test_rel: pathlib.Path,
+    env: dict[str, str],
+) -> dict[str, object]:
+    """Verify the learner stub matches git HEAD and fails all Bats tests."""
+    repo_solution_rel = (EXERCISE_REL / solution_rel).as_posix()
+    head_res = subprocess.run(
+        ["git", "show", f"HEAD:{repo_solution_rel}"],
+        cwd=repo_root,
+        capture_output=True,
+    )
+    if head_res.returncode != 0:
+        raise RuntimeError(f"Failed to read HEAD:{repo_solution_rel}: {head_res.stderr.decode()}")
+
+    local_bytes = (exercise_dir / solution_rel).read_bytes()
+    matches_head = local_bytes == head_res.stdout
+    if not matches_head:
+        raise RuntimeError(f"Learner stub {repo_solution_rel} differs from git HEAD")
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        temp_stub_dir = pathlib.Path(tmpdir) / exercise_dir.name
+        shutil.copytree(exercise_dir, temp_stub_dir)
+
+        bats_env = env.copy()
+        bats_env["BATS_RUN_SKIPPED"] = "true"
+        stub_res = subprocess.run(
+            ["bats", str(test_rel)],
+            cwd=temp_stub_dir,
+            env=bats_env,
+            text=True,
+            capture_output=True,
+        )
+
+    counts = parse_bats_tap(stub_res.stdout)
+    has_stub_msg = "Implement this solution" in stub_res.stdout
+    if stub_res.returncode == 0 or counts["failed"] != 32 or counts["passed"] != 0 or not has_stub_msg:
+        raise RuntimeError(
+            f"Expected unsolved learner stub to fail all 32 tests, got rc={stub_res.returncode}, "
+            f"counts={counts}, has_stub_msg={has_stub_msg}"
+        )
+
+    print(
+        f"[PASS] learner stub check: matches git HEAD and fails {counts['failed']}/32 Bats tests "
+        f"(rc={stub_res.returncode})"
+    )
+    return {
+        "matches_git_head": matches_head,
+        "bats_returncode": stub_res.returncode,
+        "bats_planned": counts["planned"],
+        "bats_passed": counts["passed"],
+        "bats_failed": counts["failed"],
+        "has_unimplemented_message": has_stub_msg,
     }
 
 
@@ -150,6 +224,7 @@ def write_evidence(work_dir: pathlib.Path, evidence: dict) -> None:
     before = evidence["tests_toml_counts"]["before"]
     after = evidence["tests_toml_counts"]["after"]
     bats = evidence["bats_counts"]
+    stub = evidence["stub_check"]
     lines.extend(
         [
             "",
@@ -157,8 +232,14 @@ def write_evidence(work_dir: pathlib.Path, evidence: dict) -> None:
             f"  - before: included={before['included']}, excluded={before['excluded']}, total={before['total']}",
             f"  - after:  included={after['included']}, excluded={after['excluded']}, total={after['total']}",
             "",
-            "Bats Suite Counts:",
-            f"  - planned={bats['planned']}, ran={bats['ran']}, passed={bats['passed']}, failed={bats['failed']}, skipped={bats['skipped']}",
+            "Learner Stub Check (unmodified stub):",
+            f"  - matches_git_head={stub['matches_git_head']}, bats_returncode={stub['bats_returncode']}, "
+            f"passed={stub['bats_passed']}, failed={stub['bats_failed']}, "
+            f"has_unimplemented_message={stub['has_unimplemented_message']}",
+            "",
+            "Bats Suite Counts (substituted reference):",
+            f"  - planned={bats['planned']}, ran={bats['ran']}, passed={bats['passed']}, "
+            f"failed={bats['failed']}, skipped={bats['skipped']}",
             "",
             "Investigated UUID Results (action=encode):",
         ]
@@ -189,6 +270,7 @@ def main() -> int:
     repo_root = work_dir.parents[1]
     exercise_dir = repo_root / EXERCISE_REL
     solution_rel, test_rel, example_rel = load_paths(exercise_dir)
+    env = preferred_env()
 
     tests_toml_rel = pathlib.Path(".meta/tests.toml")
     before_counts = count_tests_toml(exercise_dir / tests_toml_rel)
@@ -197,7 +279,8 @@ def main() -> int:
 
     original_solution_path = exercise_dir / solution_rel
     original_solution_bytes = original_solution_path.read_bytes()
-    tool_versions = get_tool_versions()
+    tool_versions = get_tool_versions(env)
+    stub_check = verify_unsolved_stub(repo_root, exercise_dir, solution_rel, test_rel, env)
 
     case_results: list[dict[str, object]] = []
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -218,6 +301,7 @@ def main() -> int:
             res = run_checked(
                 ["gawk", "-f", str(solution_rel), "-v", "action=encode"],
                 cwd=temp_exercise,
+                env=env,
                 stdin=f"{inp}\n",
             )
             actual = res.stdout.strip()
@@ -240,7 +324,7 @@ def main() -> int:
                 )
             print(f"[PASS] {uuid}: encode {inp!r} -> {actual!r}")
 
-        bats_env = os.environ.copy()
+        bats_env = env.copy()
         bats_env["BATS_RUN_SKIPPED"] = "true"
         bats_res = run_checked(
             ["bats", str(test_rel)],
@@ -248,6 +332,14 @@ def main() -> int:
             env=bats_env,
         )
         bats_counts = parse_bats_tap(bats_res.stdout)
+        if (
+            bats_counts["planned"] != 32
+            or bats_counts["ran"] != 32
+            or bats_counts["passed"] != 32
+            or bats_counts["failed"] != 0
+            or bats_counts["skipped"] != 0
+        ):
+            raise RuntimeError(f"Expected 32 passing non-skipped Bats tests, got {bats_counts}\n{bats_res.stdout}")
         print(
             f"[PASS] temporary Bats suite: {bats_counts['passed']} passed, "
             f"{bats_counts['failed']} failed, {bats_counts['skipped']} skipped "
@@ -258,6 +350,7 @@ def main() -> int:
         val_res = subprocess.run(
             val_cmd,
             cwd=temp_root,
+            env=env,
             text=True,
             capture_output=True,
         )
@@ -282,6 +375,7 @@ def main() -> int:
             "before": before_counts,
             "after": repo_after_counts,
         },
+        "stub_check": stub_check,
         "bats_counts": bats_counts,
         "cases": case_results,
         "validate_one_exercise": {
@@ -294,10 +388,13 @@ def main() -> int:
     write_evidence(work_dir, evidence)
 
     if val_res.returncode != 0:
+        hint = ""
+        if "readarray: command not found" in val_res.stderr:
+            hint = "\nHint: install bash 4+ (e.g., `brew install bash`) so `readarray` is available on PATH."
         raise RuntimeError(
             f"Command {val_cmd!r} failed inside temporary copy with exit code {val_res.returncode}\n"
             f"stdout:\n{val_res.stdout}\n"
-            f"stderr:\n{val_res.stderr}"
+            f"stderr:\n{val_res.stderr}{hint}"
         )
 
     print(val_res.stdout.strip())

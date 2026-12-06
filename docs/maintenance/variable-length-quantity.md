@@ -11,6 +11,14 @@ All 31 canonical entries omit `include` (meaning `include = true` per `tests.tom
   Encoding parses each hexadecimal field with `strtonum("0x" $i)`, extracts 7-bit chunks via `and(n, MASK)`, sets the continuation bit on preceding bytes with `or(..., msb)`, shifts via `rshift(n, SHIFT)`, formats bytes with `sprintf("%02X", byte)`, and restores big-endian order with `reverse()` and `join()`.
 - **Skip directives**: In `test-variable-length-quantity.bats`, only `encode zero` has `#[[ $BATS_RUN_SKIPPED == "true" ]] || skip` commented out, while the remaining 31 tests check `[[ $BATS_RUN_SKIPPED == "true" ]] || skip`. This is the track's standard starter-test convention (`bin/validate_one_exercise` requires `num_skip_comments == 1`), not a canonical exclusion. All 32 tests pass when `BATS_RUN_SKIPPED=true`.
 
+## Summary Mapping
+
+| UUID | Bats Test | Include | Rationale |
+|---|---|---|---|
+| `35c9db2e-f781-4c52-b73b-8e76427defd0` | `encode zero` | `true` (omitted) | `strtonum("0x00")` is `0`; the `do ... while (n > 0)` loop runs once with `and`/`or`/`sprintf` and `rshift(0, 7) == 0` to emit `"00"`. |
+| `be44d299-a151-4604-a10e-d4b867f41540` | `encode arbitrary single byte` | `true` (omitted) | `strtonum("0x40")` (`64`) fits in 7 bits (`rshift(64, 7) == 0`), emitting `"40"` with bit 7 clear via `or(and(64, 127), 0)`. |
+| `890bc344-cb80-45af-b316-6806a6971e81` | `encode asymmetric single byte` | `true` (omitted) | `strtonum("0x53")` (`83`) fits in 7 bits (`rshift(83, 7) == 0`), emitting `"53"` and catching single-byte bit-order or nibble-swap bugs. |
+
 ## Investigated UUIDs
 
 ### `35c9db2e-f781-4c52-b73b-8e76427defd0`
