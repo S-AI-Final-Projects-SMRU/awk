@@ -1,0 +1,141 @@
+{
+  "repository": {
+    "branch": "R06-T008",
+    "head_commit": "18b4451",
+    "exercise": "exercises/practice/rectangles"
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10
+  },
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+    "bats": "Bats 1.14.0",
+    "jq": "jq-1.7.1-apple",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)"
+  },
+  "metadata_paths": {
+    "solution": [
+      {
+        "declared": "rectangles.awk",
+        "relative": "rectangles.awk",
+        "exists": true,
+        "inside_exercise": true
+      }
+    ],
+    "test": [
+      {
+        "declared": "test-rectangles.bats",
+        "relative": "test-rectangles.bats",
+        "exists": true,
+        "inside_exercise": true
+      }
+    ],
+    "example": [
+      {
+        "declared": ".meta/example.awk",
+        "relative": ".meta/example.awk",
+        "exists": true,
+        "inside_exercise": true
+      }
+    ]
+  },
+  "negative_fixtures": [
+    {
+      "fixture": "missing_reference_file",
+      "invalid_key": "files.example",
+      "invalid_value": [
+        ".meta/missing-example.awk"
+      ],
+      "rejected": true,
+      "error_message": "files.example: declared file does not exist: '.meta/missing-example.awk' (resolved /private/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t008_neg_missing_reference_file_s1nuv575/rectangles/.meta/missing-example.awk)"
+    },
+    {
+      "fixture": "missing_test_file",
+      "invalid_key": "files.test",
+      "invalid_value": [
+        "missing-test-rectangles.bats"
+      ],
+      "rejected": true,
+      "error_message": "files.test: declared file does not exist: 'missing-test-rectangles.bats' (resolved /private/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t008_neg_missing_test_file_ebiccrb2/rectangles/missing-test-rectangles.bats)"
+    },
+    {
+      "fixture": "outside_exercise_path",
+      "invalid_key": "files.solution",
+      "invalid_value": [
+        "../outside-solution.awk"
+      ],
+      "rejected": true,
+      "error_message": "files.solution: parent traversal '..' rejected: '../outside-solution.awk'"
+    }
+  ],
+  "tests_toml_counts": {
+    "before": {
+      "included": 14,
+      "excluded": 0,
+      "total": 14
+    },
+    "after": {
+      "included": 14,
+      "excluded": 0,
+      "total": 14
+    }
+  },
+  "stub_check": {
+    "matches_git_head": true,
+    "bats_returncode": 1,
+    "bats_planned": 14,
+    "bats_ran": 14,
+    "bats_passed": 0,
+    "bats_failed": 14,
+    "has_unimplemented_message": true
+  },
+  "named_case_results": [
+    {
+      "name": "no rows",
+      "input": "",
+      "expected": "0",
+      "actual": "0",
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "name": "no columns",
+      "input": "\n",
+      "expected": "0",
+      "actual": "0",
+      "returncode": 0,
+      "matches": true
+    },
+    {
+      "name": "no rectangles",
+      "input": " \n",
+      "expected": "0",
+      "actual": "0",
+      "returncode": 0,
+      "matches": true
+    }
+  ],
+  "reference_bats_counts": {
+    "planned": 14,
+    "ran": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "validate_one_exercise": {
+    "command": "bin/validate_one_exercise exercises/practice/rectangles",
+    "returncode": 0,
+    "ran": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "stdout": "Processing rectangles\n1..14\nok 1 no rows\nok 2 no columns\nok 3 no rectangles\nok 4 one rectangle\nok 5 two rectangles without shared parts\nok 6 five rectangles with shared parts\nok 7 rectangle of height 1 is counted\nok 8 rectangle of width 1 is counted\nok 9 1x1 square is counted\nok 10 only complete rectangles are counted\nok 11 rectangles can be of different sizes\nok 12 corner is required for a rectangle to be complete\nok 13 large input with many rectangles\nok 14 rectangles must have four sides\n",
+    "stderr": ""
+  },
+  "learner_solution_unchanged": true,
+  "reference_solution_unchanged": true,
+  "overall_status": "PASS"
+}
