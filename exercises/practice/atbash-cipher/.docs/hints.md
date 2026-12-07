@@ -14,7 +14,7 @@ Two common AWK representations implement the Atbash mapping:
    - **Trade-off**: Easy to adapt to arbitrary substitution keys and avoids AWK extensions, at the cost of storing both the lookup array and `$1..$NF` fields before slicing 5-character blocks in a second loop.
 2. **Codepoint arithmetic with streaming output (`@load "ordchr"`)**
    - Strip non-alphanumeric characters on a string with `gsub(/[^a-z0-9]/, "", line)`, compute the mirrored letter directly via `chr(ord("a") + ord("z") - ord(ch))` for `[a-z]`, and emit spaces before every 5th output character while encoding (`i > 1 && (i - 1) % 5 == 0`).
-   - **Trade-off**: Eliminates the lookup table, `FPAT` field array, and second grouping pass, at the cost of requiring GNU AWK's `ordchr` extension and assuming contiguous ASCII lowercase letters `a`–`z`.
+   - **Trade-off**: Eliminates the lookup table, `FPAT` field array, and second grouping pass, but still requires `O(N)` additional memory to store the normalized input in `line` (not `O(1)` total memory), and requires GNU AWK's `ordchr` extension with contiguous ASCII lowercase letters `a`–`z`.
 
 ## Worked Example
 
@@ -27,4 +27,8 @@ Encoding `"OMG"`:
    - `'g'` (index `6`) -> `'t'` (index `19`)
 3. Length is `3` (`<= 5`), so no group space is inserted; result is `"lnt"`.
 
-For a longer input such as `"Testing,1 2 3"`, filtering yields `"testing123"` (`10` characters), transforming yields `"gvhgrmt123"`, and 5-character grouping produces `"gvhgr mt123"`.
+For a longer input such as `"Testing,1 2 3"`:
+
+- Normalized input: `testing123`
+- Atbash output: `gvhgrmt123`
+- Grouped output: `gvhgr mt123`
