@@ -1,0 +1,184 @@
+{
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+    "bats": "Bats 1.14.0",
+    "jq": "jq-1.7.1-apple",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)"
+  },
+  "tests_toml_counts": {
+    "before": {
+      "included": 12,
+      "excluded": 0,
+      "total": 12
+    },
+    "after": {
+      "included": 12,
+      "excluded": 0,
+      "total": 12
+    }
+  },
+  "check_statuses": {
+    "tests_toml_canonical_counts": "passed",
+    "learner_stub_unsolved": "passed",
+    "copy_1_reference_validation": "passed",
+    "copy_2_reference_validation": "passed",
+    "two_copy_maintained_test_comparison": "passed",
+    "bin_generate_tests_regeneration": "unsupported_and_tooling_unavailable"
+  },
+  "stub_check": {
+    "status": "passed",
+    "matches_git_head": true,
+    "bats_returncode": 1,
+    "bats_planned": 16,
+    "bats_passed": 0,
+    "bats_failed": 16,
+    "has_unimplemented_message": true
+  },
+  "generator_prerequisites": {
+    "template_in_exercise_meta": false,
+    "template_in_bin": false,
+    "jinja2_available": false,
+    "problem_specs_available": false,
+    "problem_specs_path": "/Users/humaidakram/.cache/exercism/configlet/problem-specifications"
+  },
+  "timestamp_normalization_rule": "Drop lines containing 'generated on' (matching bin/generate_tests lines 152-153)",
+  "independent_copies": [
+    {
+      "copy": 1,
+      "temp_root": "/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t002_copy1_ypx28xba",
+      "temp_toml_counts": {
+        "included": 12,
+        "excluded": 0,
+        "total": 12
+      },
+      "named_gawk_cases": [
+        {
+          "case": "Can generate a random key",
+          "uuid": "defc0050-e87d-4840-85e4-51a1ab9dd6aa",
+          "input": "(no key)",
+          "expected": "len >= 100 lowercase [a-z]+",
+          "actual": "len=100, lowercase_alpha=True, prefix='yphptuliuc'",
+          "returncode": 0,
+          "passed": true
+        },
+        {
+          "case": "Can encode random",
+          "uuid": "b8bdfbe1-bea3-41bb-a999-b41403f2b15d",
+          "input": "plaintext='aaaaaaaaaa', key_prefix='yphptuliuc'",
+          "expected": "yphptuliuc",
+          "actual": "yphptuliuc",
+          "returncode": 0,
+          "passed": true
+        },
+        {
+          "case": "Can decode random",
+          "uuid": "3dff7f36-75db-46b4-ab70-644b3f38b81c",
+          "input": "ciphertext='yphptuliuc', key_prefix='yphptuliuc'",
+          "expected": "aaaaaaaaaa",
+          "actual": "aaaaaaaaaa",
+          "returncode": 0,
+          "passed": true
+        }
+      ],
+      "bats_counts": {
+        "planned": 16,
+        "ran": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "validate_one_exercise": {
+        "command": "bin/validate_one_exercise exercises/practice/simple-cipher",
+        "returncode": 0,
+        "ran": 16,
+        "passed": 16,
+        "failed": 0,
+        "stdout": "Processing simple-cipher\n1..16\nok 1 Can generate a random key\nok 2 Can encode random\nok 3 Can decode random\nok 4 Is reversible random\nok 5 Can encode\nok 6 Can decode\nok 7 Is reversible\nok 8 Can double shift encode\nok 9 Can wrap on encode\nok 10 Can wrap on decode\nok 11 Can encode messages longer than the key\nok 12 Can decode messages longer than the key\nok 13 plaintext is lowercased\nok 14 ciphertext is lowercased\nok 15 key must be lowercase\nok 16 key must be letters\n",
+        "stderr": ""
+      },
+      "generate_tests_probe": {
+        "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 bin/generate_tests exercises/practice/simple-cipher",
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t002_copy1_ypx28xba/bin/generate_tests\", line 17, in <module>\n    import jinja2\nModuleNotFoundError: No module named 'jinja2'\n"
+      },
+      "bats_sha256": "ce94013f4c82fbcd6648e382c0433e6f5004015fde36d9dddb1e64aa9ec1439e",
+      "bats_test_count": 16,
+      "named_cases_present": {
+        "Can generate a random key": true,
+        "Can encode random": true,
+        "Can decode random": true
+      }
+    },
+    {
+      "copy": 2,
+      "temp_root": "/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t002_copy2_wieddghg",
+      "temp_toml_counts": {
+        "included": 12,
+        "excluded": 0,
+        "total": 12
+      },
+      "named_gawk_cases": [
+        {
+          "case": "Can generate a random key",
+          "uuid": "defc0050-e87d-4840-85e4-51a1ab9dd6aa",
+          "input": "(no key)",
+          "expected": "len >= 100 lowercase [a-z]+",
+          "actual": "len=100, lowercase_alpha=True, prefix='yphptuliuc'",
+          "returncode": 0,
+          "passed": true
+        },
+        {
+          "case": "Can encode random",
+          "uuid": "b8bdfbe1-bea3-41bb-a999-b41403f2b15d",
+          "input": "plaintext='aaaaaaaaaa', key_prefix='yphptuliuc'",
+          "expected": "yphptuliuc",
+          "actual": "yphptuliuc",
+          "returncode": 0,
+          "passed": true
+        },
+        {
+          "case": "Can decode random",
+          "uuid": "3dff7f36-75db-46b4-ab70-644b3f38b81c",
+          "input": "ciphertext='yphptuliuc', key_prefix='yphptuliuc'",
+          "expected": "aaaaaaaaaa",
+          "actual": "aaaaaaaaaa",
+          "returncode": 0,
+          "passed": true
+        }
+      ],
+      "bats_counts": {
+        "planned": 16,
+        "ran": 16,
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "validate_one_exercise": {
+        "command": "bin/validate_one_exercise exercises/practice/simple-cipher",
+        "returncode": 0,
+        "ran": 16,
+        "passed": 16,
+        "failed": 0,
+        "stdout": "Processing simple-cipher\n1..16\nok 1 Can generate a random key\nok 2 Can encode random\nok 3 Can decode random\nok 4 Is reversible random\nok 5 Can encode\nok 6 Can decode\nok 7 Is reversible\nok 8 Can double shift encode\nok 9 Can wrap on encode\nok 10 Can wrap on decode\nok 11 Can encode messages longer than the key\nok 12 Can decode messages longer than the key\nok 13 plaintext is lowercased\nok 14 ciphertext is lowercased\nok 15 key must be lowercase\nok 16 key must be letters\n",
+        "stderr": ""
+      },
+      "generate_tests_probe": {
+        "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 bin/generate_tests exercises/practice/simple-cipher",
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t002_copy2_wieddghg/bin/generate_tests\", line 17, in <module>\n    import jinja2\nModuleNotFoundError: No module named 'jinja2'\n"
+      },
+      "bats_sha256": "ce94013f4c82fbcd6648e382c0433e6f5004015fde36d9dddb1e64aa9ec1439e",
+      "bats_test_count": 16,
+      "named_cases_present": {
+        "Can generate a random key": true,
+        "Can encode random": true,
+        "Can decode random": true
+      }
+    }
+  ],
+  "normalized_diff_line_count": 0,
+  "learner_solution_unchanged": true
+}

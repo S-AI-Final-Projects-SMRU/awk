@@ -1,0 +1,52 @@
+R06-T002 Validation and Reproducibility Evidence
+==============================================
+
+Tool Versions:
+  - python: Python 3.14.7
+  - gawk: GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+  - bats: Bats 1.14.0
+  - jq: jq-1.7.1-apple
+  - bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+
+Check Statuses:
+  - tests_toml_canonical_counts: passed
+  - learner_stub_unsolved: passed
+  - copy_1_reference_validation: passed
+  - copy_2_reference_validation: passed
+  - two_copy_maintained_test_comparison: passed
+  - bin_generate_tests_regeneration: unsupported_and_tooling_unavailable
+
+tests.toml Counts:
+  - before: included=12, excluded=0, total=12
+  - after:  included=12, excluded=0, total=12
+
+Learner Stub Check (unmodified stub):
+  - matches_git_head=True, bats_returncode=1, passed=0, failed=16, has_unimplemented_message=True
+
+Generator Prerequisites (bin/generate_tests):
+  - template_in_exercise_meta=False
+  - template_in_bin=False
+  - jinja2_available=False
+  - problem_specs_available=False (/Users/humaidakram/.cache/exercism/configlet/problem-specifications)
+  - timestamp_normalization: Drop lines containing 'generated on' (matching bin/generate_tests lines 152-153)
+  - normalized_diff_line_count: 0
+
+Independent Copy 1 (/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t002_copy1_ypx28xba):
+  - bats: planned=16, ran=16, passed=16, failed=0, skipped=0
+  - validate_one_exercise: command='bin/validate_one_exercise exercises/practice/simple-cipher', rc=0, passed=16/16
+  - bats_sha256: ce94013f4c82fbcd6648e382c0433e6f5004015fde36d9dddb1e64aa9ec1439e (tests=16)
+  - named_cases_present: {'Can generate a random key': True, 'Can encode random': True, 'Can decode random': True}
+  - generate_tests_probe: command='/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 bin/generate_tests exercises/practice/simple-cipher', rc=1, last_stderr=ModuleNotFoundError: No module named 'jinja2'
+    * Can generate a random key (defc0050-e87d-4840-85e4-51a1ab9dd6aa): expected='len >= 100 lowercase [a-z]+', actual="len=100, lowercase_alpha=True, prefix='yphptuliuc'", rc=0, passed=True
+    * Can encode random (b8bdfbe1-bea3-41bb-a999-b41403f2b15d): expected='yphptuliuc', actual='yphptuliuc', rc=0, passed=True
+    * Can decode random (3dff7f36-75db-46b4-ab70-644b3f38b81c): expected='aaaaaaaaaa', actual='aaaaaaaaaa', rc=0, passed=True
+
+Independent Copy 2 (/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t002_copy2_wieddghg):
+  - bats: planned=16, ran=16, passed=16, failed=0, skipped=0
+  - validate_one_exercise: command='bin/validate_one_exercise exercises/practice/simple-cipher', rc=0, passed=16/16
+  - bats_sha256: ce94013f4c82fbcd6648e382c0433e6f5004015fde36d9dddb1e64aa9ec1439e (tests=16)
+  - named_cases_present: {'Can generate a random key': True, 'Can encode random': True, 'Can decode random': True}
+  - generate_tests_probe: command='/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 bin/generate_tests exercises/practice/simple-cipher', rc=1, last_stderr=ModuleNotFoundError: No module named 'jinja2'
+    * Can generate a random key (defc0050-e87d-4840-85e4-51a1ab9dd6aa): expected='len >= 100 lowercase [a-z]+', actual="len=100, lowercase_alpha=True, prefix='yphptuliuc'", rc=0, passed=True
+    * Can encode random (b8bdfbe1-bea3-41bb-a999-b41403f2b15d): expected='yphptuliuc', actual='yphptuliuc', rc=0, passed=True
+    * Can decode random (3dff7f36-75db-46b4-ab70-644b3f38b81c): expected='aaaaaaaaaa', actual='aaaaaaaaaa', rc=0, passed=True
