@@ -1,0 +1,103 @@
+{
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10
+  },
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+    "bats": "Bats 1.14.0",
+    "jq": "jq-1.7.1-apple",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)"
+  },
+  "tests_toml_counts": {
+    "before": {
+      "included": 13,
+      "excluded": 0,
+      "total": 13
+    },
+    "after": {
+      "included": 13,
+      "excluded": 0,
+      "total": 13
+    }
+  },
+  "stub_check": {
+    "matches_git_head": true,
+    "bats_returncode": 1,
+    "bats_planned": 13,
+    "bats_ran": 13,
+    "bats_passed": 0,
+    "bats_failed": 13,
+    "has_unimplemented_message": true
+  },
+  "named_case_results": [
+    {
+      "name": "Missed target",
+      "input": "-9 9",
+      "expected": "0",
+      "actual": "0",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "On the outer circle",
+      "input": "0 10",
+      "expected": "1",
+      "actual": "1",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "On the middle circle",
+      "input": "-5 0",
+      "expected": "5",
+      "actual": "5",
+      "returncode": 0,
+      "passed": true
+    }
+  ],
+  "micro_examples": [
+    {
+      "name": "micro_example",
+      "file": "work/R06-T007/micro_example.awk",
+      "input": "  3  -4 ",
+      "expected": "NF=2 x=[3] y=[-4] sum=-1",
+      "actual": "NF=2 x=[3] y=[-4] sum=-1",
+      "returncode": 0,
+      "passed": true,
+      "documented_in_hints": true
+    },
+    {
+      "name": "pitfall_example",
+      "file": "work/R06-T007/pitfall_example.awk",
+      "input": "  3  -4 ",
+      "expected": "NF=6 x=[] y=[] sum=0",
+      "actual": "NF=6 x=[] y=[] sum=0",
+      "returncode": 0,
+      "passed": true,
+      "documented_in_hints": true
+    }
+  ],
+  "reference_bats_counts": {
+    "planned": 13,
+    "ran": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "validate_one_exercise": {
+    "command": "bin/validate_one_exercise exercises/practice/darts",
+    "returncode": 0,
+    "ran": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "stdout": "Processing darts\n1..13\nok 1 Missed target\nok 2 On the outer circle\nok 3 On the middle circle\nok 4 On the inner circle\nok 5 Exactly on center\nok 6 Near the center\nok 7 Just within the inner circle\nok 8 Just outside the inner circle\nok 9 Just within the middle circle\nok 10 Just outside the middle circle\nok 11 Just within the outer circle\nok 12 Just outside the outer circle\nok 13 Asymmetric position between the inner and middle circles\n",
+    "stderr": ""
+  },
+  "learner_solution_unchanged": true,
+  "reference_solution_unchanged": true,
+  "overall_status": "PASS"
+}

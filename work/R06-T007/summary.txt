@@ -1,0 +1,39 @@
+R06-T007 Darts AWK-Specific Guidance and Validation Evidence
+==========================================================
+
+Environment & Tool Versions:
+  - platform: macOS-27.2.1-arm64-arm-64bit-Mach-O (arm64, cpus=10)
+  - python: Python 3.14.7
+  - gawk: GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+  - bats: Bats 1.14.0
+  - jq: jq-1.7.1-apple
+  - bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+
+Selected AWK Construct:
+  - Record and field splitting (default FS = ' ', patternless per-record action, $1/$2).
+  - Contrasted against regex FS = '[ ]', which disables whitespace-trimming/collapsing and yields empty fields.
+
+tests.toml Counts:
+  - before: included=13, excluded=0, total=13
+  - after:  included=13, excluded=0, total=13
+
+Learner Stub Check:
+  - matches_git_head=True, bats_returncode=1, ran=13, passed=0, failed=13, has_unimplemented_message=True
+
+Reference Validation (in temporary copy):
+  - bats: planned=13, ran=13, passed=13, failed=0, skipped=0
+  - validate_one_exercise: command='bin/validate_one_exercise exercises/practice/darts', rc=0, passed=13/13, failed=0
+
+Named Canonical Cases:
+  - Missed target: input='-9 9' expected='0' actual='0' rc=0 passed=True
+  - On the outer circle: input='0 10' expected='1' actual='1' rc=0 passed=True
+  - On the middle circle: input='-5 0' expected='5' actual='5' rc=0 passed=True
+
+Standalone Micro-Examples:
+  - micro_example (work/R06-T007/micro_example.awk): input='  3  -4 ' expected='NF=2 x=[3] y=[-4] sum=-1' actual='NF=2 x=[3] y=[-4] sum=-1' rc=0 passed=True
+  - pitfall_example (work/R06-T007/pitfall_example.awk): input='  3  -4 ' expected='NF=6 x=[] y=[] sum=0' actual='NF=6 x=[] y=[] sum=0' rc=0 passed=True
+
+Summary:
+  - All 13/13 enabled darts tests and bin/validate_one_exercise (13/13) pass against .meta/example.awk.
+  - Both standalone micro-examples match the outputs documented in exercises/practice/darts/.docs/hints.md.
+  - Learner stub darts.awk and maintained reference .meta/example.awk remain unmodified.
