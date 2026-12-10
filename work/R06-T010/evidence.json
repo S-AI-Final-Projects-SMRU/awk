@@ -1,0 +1,206 @@
+{
+  "task": "R06-T010",
+  "timestamp_utc": "2026-12-10T06:04:20.861211+00:00",
+  "versions": {
+    "os": "Darwin 27.2.0 (arm64)",
+    "python": "3.14.7",
+    "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+    "bats": "Bats 1.14.0",
+    "jq": "jq-1.7.1-apple",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)",
+    "git_branch": "R06-T010",
+    "git_head": "18b445139a09443c823d85c1efef32e1319bb37c"
+  },
+  "resolved_paths": {
+    "solution": "gigasecond.awk",
+    "test": "test-gigasecond.bats",
+    "example": ".meta/example.awk"
+  },
+  "tests_toml": {
+    "total": 6,
+    "included": 5,
+    "excluded": 1
+  },
+  "direct_cases": [
+    {
+      "name": "date only specification of time",
+      "input": "2011-04-25",
+      "expected_output": "2043-01-01T01:46:40",
+      "actual_output": "2043-01-01T01:46:40",
+      "stderr": "",
+      "returncode": 0,
+      "passed": true,
+      "is_selected_date_only": true
+    },
+    {
+      "name": "second test for date only specification of time",
+      "input": "1977-06-13",
+      "expected_output": "2009-02-19T01:46:40",
+      "actual_output": "2009-02-19T01:46:40",
+      "stderr": "",
+      "returncode": 0,
+      "passed": true,
+      "is_selected_date_only": true
+    },
+    {
+      "name": "third test for date only specification of time",
+      "input": "1959-07-19",
+      "expected_output": "1991-03-27T01:46:40",
+      "actual_output": "1991-03-27T01:46:40",
+      "stderr": "",
+      "returncode": 0,
+      "passed": true,
+      "is_selected_date_only": true
+    },
+    {
+      "name": "full time specified",
+      "input": "2015-01-24T22:00:00",
+      "expected_output": "2046-10-02T23:46:40",
+      "actual_output": "2046-10-02T23:46:40",
+      "stderr": "",
+      "returncode": 0,
+      "passed": true,
+      "is_selected_date_only": false
+    },
+    {
+      "name": "full time with day roll-over",
+      "input": "2015-01-24T23:59:59",
+      "expected_output": "2046-10-03T01:46:39",
+      "actual_output": "2046-10-03T01:46:39",
+      "stderr": "",
+      "returncode": 0,
+      "passed": true,
+      "is_selected_date_only": false
+    }
+  ],
+  "bats_run": {
+    "returncode": 0,
+    "tap": {
+      "planned": 5,
+      "executed": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        {
+          "number": 1,
+          "description": "date only specification of time",
+          "outcome": "passed"
+        },
+        {
+          "number": 2,
+          "description": "second test for date only specification of time",
+          "outcome": "passed"
+        },
+        {
+          "number": 3,
+          "description": "third test for date only specification of time",
+          "outcome": "passed"
+        },
+        {
+          "number": 4,
+          "description": "full time specified",
+          "outcome": "passed"
+        },
+        {
+          "number": 5,
+          "description": "full time with day roll-over",
+          "outcome": "passed"
+        }
+      ]
+    },
+    "stdout": "1..5\nok 1 date only specification of time\nok 2 second test for date only specification of time\nok 3 third test for date only specification of time\nok 4 full time specified\nok 5 full time with day roll-over\n",
+    "stderr": ""
+  },
+  "validate_one_exercise": {
+    "command": "bin/validate_one_exercise exercises/practice/gigasecond",
+    "returncode": 0,
+    "tap": {
+      "planned": 5,
+      "executed": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "tests": [
+        {
+          "number": 1,
+          "description": "date only specification of time",
+          "outcome": "passed"
+        },
+        {
+          "number": 2,
+          "description": "second test for date only specification of time",
+          "outcome": "passed"
+        },
+        {
+          "number": 3,
+          "description": "third test for date only specification of time",
+          "outcome": "passed"
+        },
+        {
+          "number": 4,
+          "description": "full time specified",
+          "outcome": "passed"
+        },
+        {
+          "number": 5,
+          "description": "full time with day roll-over",
+          "outcome": "passed"
+        }
+      ]
+    },
+    "stdout": "Processing gigasecond\n1..5\nok 1 date only specification of time\nok 2 second test for date only specification of time\nok 3 third test for date only specification of time\nok 4 full time specified\nok 5 full time with day roll-over\n",
+    "stderr": ""
+  },
+  "learner_stub_check": {
+    "matches_git_head": true,
+    "returncode": 1,
+    "tap": {
+      "planned": 5,
+      "executed": 5,
+      "passed": 0,
+      "failed": 5,
+      "skipped": 0
+    }
+  },
+  "negative_checks": {
+    "broken_reference": {
+      "detected_failure": true,
+      "returncode": 1,
+      "failed": 5,
+      "message": "Broken reference fixture exited with non-zero code 1"
+    },
+    "empty_test_selection": {
+      "detected_zero_tests": true,
+      "returncode": 1,
+      "executed": 0,
+      "message": "Empty test fixture exited with non-zero code 1"
+    }
+  },
+  "integrity": {
+    "hashes_before": {
+      "solution": "f24fb8f97ca628345685ef6e78f349d5cfe86bee162f48c84ce2842abed28552",
+      "example": "2511a1529e7fa2c4a9b61c77a74d5326cc2dc1ff67096bfc48049ae7be06471c",
+      "test": "ebe4e8e2ef77acf809e7206a35bb3a84b0775246c29b91af229428167081296a",
+      "tests_toml": "74605e476636da7ca23641e2c9b3f42131d012a83d34a1ac76f974d6dab408c2",
+      "config_json": "3d69ae1ecd883b1ad547fb2f1dbc8941cd54b9869f465037a9818416384e5bcc"
+    },
+    "hashes_after": {
+      "solution": "f24fb8f97ca628345685ef6e78f349d5cfe86bee162f48c84ce2842abed28552",
+      "example": "2511a1529e7fa2c4a9b61c77a74d5326cc2dc1ff67096bfc48049ae7be06471c",
+      "test": "ebe4e8e2ef77acf809e7206a35bb3a84b0775246c29b91af229428167081296a",
+      "tests_toml": "74605e476636da7ca23641e2c9b3f42131d012a83d34a1ac76f974d6dab408c2",
+      "config_json": "3d69ae1ecd883b1ad547fb2f1dbc8941cd54b9869f465037a9818416384e5bcc"
+    },
+    "all_unchanged": true
+  },
+  "temp_cleanup": {
+    "directories_checked": [
+      "/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06-t010-dlsyzlts",
+      "/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06-t010-ipr3oc0u",
+      "/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06-t010-rxva0219",
+      "/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06-t010-7u2hshpb"
+    ],
+    "all_cleaned_up": true
+  }
+}

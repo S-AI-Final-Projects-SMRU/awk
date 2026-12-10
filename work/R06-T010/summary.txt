@@ -1,0 +1,16 @@
+R06-T010 Validation Summary (gigasecond)
+Branch: R06-T010 (HEAD 18b4451)
+Python: 3.14.7 | GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+Bats: Bats 1.14.0 | jq: jq-1.7.1-apple
+Bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+tests.toml: 6 total, 5 included, 1 excluded
+Temp Bats run: rc=0, passed=5/5, failed=0, skipped=0
+bin/validate_one_exercise: rc=0, passed=5/5, failed=0, skipped=0
+Selected date-only contract cases:
+  - date only specification of time: input='2011-04-25' -> actual='2043-01-01T01:46:40' (expected='2043-01-01T01:46:40', rc=0)
+  - second test for date only specification of time: input='1977-06-13' -> actual='2009-02-19T01:46:40' (expected='2009-02-19T01:46:40', rc=0)
+  - third test for date only specification of time: input='1959-07-19' -> actual='1991-03-27T01:46:40' (expected='1991-03-27T01:46:40', rc=0)
+Learner stub check: matches git HEAD, failed as expected (rc=1, failed=5)
+Negative checks: broken reference detected (rc=1), empty selection detected (executed=0)
+Protected file SHA-256 integrity: unchanged before and after execution
+Temporary directories cleaned up: True (4 directories)
