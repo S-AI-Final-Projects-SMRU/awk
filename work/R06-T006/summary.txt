@@ -1,0 +1,41 @@
+R06-T006 Atbash Cipher Approach Comparison and Validation Evidence
+================================================================
+
+Environment & Tool Versions:
+  - platform: macOS-27.2.1-arm64-arm-64bit-Mach-O (arm64, cpus=10)
+  - python: Python 3.14.7
+  - gawk: GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+  - bats: Bats 1.14.0
+  - jq: jq-1.7.1-apple
+  - bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+
+Approaches Compared:
+  - Original (.meta/example.awk): 36-entry associative translation table + FPAT='[[:alpha:][:digit:]]' field re-splitting + second-pass substr 5-char chunking
+  - Alternative (work/R06-T006/alternative.awk): Zero-table ASCII codepoint reflection (ord('a')+ord('z')-ord(ch)) via @load 'ordchr' + gsub(/[^a-z0-9]/, '') + single-pass printf streaming
+
+tests.toml Counts:
+  - before: included=14, excluded=0, total=14
+  - after:  included=14, excluded=0, total=14
+
+Learner Stub Check:
+  - matches_git_head=True, bats_returncode=1, ran=14, passed=0, failed=14, has_unimplemented_message=True
+
+Validation Script Results:
+  - original validate_one_exercise: command='bin/validate_one_exercise exercises/practice/atbash-cipher', rc=0, passed=14/14, failed=0
+  - alternative validate_one_exercise: command='bin/validate_one_exercise exercises/practice/atbash-cipher', rc=0, passed=14/14, failed=0
+
+Per-Case Comparison (Original vs Alternative):
+  - encode yes (encode): input='yes' expected='bvh' orig='bvh' alt='bvh' rc=(0,0) match=True
+  - encode no (encode): input='no' expected='ml' orig='ml' alt='ml' rc=(0,0) match=True
+  - encode OMG (encode): input='OMG' expected='lnt' orig='lnt' alt='lnt' rc=(0,0) match=True
+  - encode spaces (encode): input='O M G' expected='lnt' orig='lnt' alt='lnt' rc=(0,0) match=True
+  - encode mindblowingly (encode): input='mindblowingly' expected='nrmwy oldrm tob' orig='nrmwy oldrm tob' alt='nrmwy oldrm tob' rc=(0,0) match=True
+  - encode numbers (encode): input='Testing,1 2 3, testing.' expected='gvhgr mt123 gvhgr mt' orig='gvhgr mt123 gvhgr mt' alt='gvhgr mt123 gvhgr mt' rc=(0,0) match=True
+  - encode deep thought (encode): input='Truth is fiction.' expected='gifgs rhurx grlm' orig='gifgs rhurx grlm' alt='gifgs rhurx grlm' rc=(0,0) match=True
+  - encode all the letters (encode): input='The quick brown fox jumps over the lazy dog.' expected='gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt' orig='gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt' alt='gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt' rc=(0,0) match=True
+  - decode exercism (decode): input='vcvix rhn' expected='exercism' orig='exercism' alt='exercism' rc=(0,0) match=True
+  - decode a sentence (decode): input='zmlyh gzxov rhlug vmzhg vkkrm thglm v' expected='anobstacleisoftenasteppingstone' orig='anobstacleisoftenasteppingstone' alt='anobstacleisoftenasteppingstone' rc=(0,0) match=True
+  - decode numbers (decode): input='gvhgr mt123 gvhgr mt' expected='testing123testing' orig='testing123testing' alt='testing123testing' rc=(0,0) match=True
+  - decode all the letters (decode): input='gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt' expected='thequickbrownfoxjumpsoverthelazydog' orig='thequickbrownfoxjumpsoverthelazydog' alt='thequickbrownfoxjumpsoverthelazydog' rc=(0,0) match=True
+  - decode with too many spaces (decode): input='vc vix    r hn' expected='exercism' orig='exercism' alt='exercism' rc=(0,0) match=True
+  - decode with no spaces (decode): input='zmlyhgzxovrhlugvmzhgvkkrmthglmv' expected='anobstacleisoftenasteppingstone' orig='anobstacleisoftenasteppingstone' alt='anobstacleisoftenasteppingstone' rc=(0,0) match=True

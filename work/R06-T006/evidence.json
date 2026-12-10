@@ -1,0 +1,234 @@
+{
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10
+  },
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+    "bats": "Bats 1.14.0",
+    "jq": "jq-1.7.1-apple",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)"
+  },
+  "approaches": {
+    "original": "36-entry associative translation table + FPAT='[[:alpha:][:digit:]]' field re-splitting + second-pass substr 5-char chunking",
+    "alternative": "Zero-table ASCII codepoint reflection (ord('a')+ord('z')-ord(ch)) via @load 'ordchr' + gsub(/[^a-z0-9]/, '') + single-pass printf streaming"
+  },
+  "tests_toml_counts": {
+    "before": {
+      "included": 14,
+      "excluded": 0,
+      "total": 14
+    },
+    "after": {
+      "included": 14,
+      "excluded": 0,
+      "total": 14
+    }
+  },
+  "stub_check": {
+    "matches_git_head": true,
+    "bats_returncode": 1,
+    "bats_planned": 14,
+    "bats_ran": 14,
+    "bats_passed": 0,
+    "bats_failed": 14,
+    "has_unimplemented_message": true
+  },
+  "original_run": {
+    "bats_counts": {
+      "planned": 14,
+      "ran": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "validate_one_exercise": {
+      "command": "bin/validate_one_exercise exercises/practice/atbash-cipher",
+      "returncode": 0,
+      "ran": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "stdout": "Processing atbash-cipher\n1..14\nok 1 encode yes\nok 2 encode no\nok 3 encode OMG\nok 4 encode spaces\nok 5 encode mindblowingly\nok 6 encode numbers\nok 7 encode deep thought\nok 8 encode all the letters\nok 9 decode exercism\nok 10 decode a sentence\nok 11 decode numbers\nok 12 decode all the letters\nok 13 decode with too many spaces\nok 14 decode with no spaces\n",
+      "stderr": ""
+    }
+  },
+  "alternative_run": {
+    "bats_counts": {
+      "planned": 14,
+      "ran": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "validate_one_exercise": {
+      "command": "bin/validate_one_exercise exercises/practice/atbash-cipher",
+      "returncode": 0,
+      "ran": 14,
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "stdout": "Processing atbash-cipher\n1..14\nok 1 encode yes\nok 2 encode no\nok 3 encode OMG\nok 4 encode spaces\nok 5 encode mindblowingly\nok 6 encode numbers\nok 7 encode deep thought\nok 8 encode all the letters\nok 9 decode exercism\nok 10 decode a sentence\nok 11 decode numbers\nok 12 decode all the letters\nok 13 decode with too many spaces\nok 14 decode with no spaces\n",
+      "stderr": ""
+    }
+  },
+  "comparison": [
+    {
+      "name": "encode yes",
+      "direction": "encode",
+      "input": "yes",
+      "expected": "bvh",
+      "original_actual": "bvh",
+      "alternative_actual": "bvh",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "encode no",
+      "direction": "encode",
+      "input": "no",
+      "expected": "ml",
+      "original_actual": "ml",
+      "alternative_actual": "ml",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "encode OMG",
+      "direction": "encode",
+      "input": "OMG",
+      "expected": "lnt",
+      "original_actual": "lnt",
+      "alternative_actual": "lnt",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "encode spaces",
+      "direction": "encode",
+      "input": "O M G",
+      "expected": "lnt",
+      "original_actual": "lnt",
+      "alternative_actual": "lnt",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "encode mindblowingly",
+      "direction": "encode",
+      "input": "mindblowingly",
+      "expected": "nrmwy oldrm tob",
+      "original_actual": "nrmwy oldrm tob",
+      "alternative_actual": "nrmwy oldrm tob",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "encode numbers",
+      "direction": "encode",
+      "input": "Testing,1 2 3, testing.",
+      "expected": "gvhgr mt123 gvhgr mt",
+      "original_actual": "gvhgr mt123 gvhgr mt",
+      "alternative_actual": "gvhgr mt123 gvhgr mt",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "encode deep thought",
+      "direction": "encode",
+      "input": "Truth is fiction.",
+      "expected": "gifgs rhurx grlm",
+      "original_actual": "gifgs rhurx grlm",
+      "alternative_actual": "gifgs rhurx grlm",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "encode all the letters",
+      "direction": "encode",
+      "input": "The quick brown fox jumps over the lazy dog.",
+      "expected": "gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt",
+      "original_actual": "gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt",
+      "alternative_actual": "gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "decode exercism",
+      "direction": "decode",
+      "input": "vcvix rhn",
+      "expected": "exercism",
+      "original_actual": "exercism",
+      "alternative_actual": "exercism",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "decode a sentence",
+      "direction": "decode",
+      "input": "zmlyh gzxov rhlug vmzhg vkkrm thglm v",
+      "expected": "anobstacleisoftenasteppingstone",
+      "original_actual": "anobstacleisoftenasteppingstone",
+      "alternative_actual": "anobstacleisoftenasteppingstone",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "decode numbers",
+      "direction": "decode",
+      "input": "gvhgr mt123 gvhgr mt",
+      "expected": "testing123testing",
+      "original_actual": "testing123testing",
+      "alternative_actual": "testing123testing",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "decode all the letters",
+      "direction": "decode",
+      "input": "gsvjf rxpyi ldmul cqfnk hlevi gsvoz abwlt",
+      "expected": "thequickbrownfoxjumpsoverthelazydog",
+      "original_actual": "thequickbrownfoxjumpsoverthelazydog",
+      "alternative_actual": "thequickbrownfoxjumpsoverthelazydog",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "decode with too many spaces",
+      "direction": "decode",
+      "input": "vc vix    r hn",
+      "expected": "exercism",
+      "original_actual": "exercism",
+      "alternative_actual": "exercism",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    },
+    {
+      "name": "decode with no spaces",
+      "direction": "decode",
+      "input": "zmlyhgzxovrhlugvmzhgvkkrmthglmv",
+      "expected": "anobstacleisoftenasteppingstone",
+      "original_actual": "anobstacleisoftenasteppingstone",
+      "alternative_actual": "anobstacleisoftenasteppingstone",
+      "original_returncode": 0,
+      "alternative_returncode": 0,
+      "outputs_match": true
+    }
+  ],
+  "learner_solution_unchanged": true
+}
