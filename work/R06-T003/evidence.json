@@ -1,0 +1,167 @@
+{
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+    "bats": "Bats 1.14.0",
+    "jq": "jq-1.7.1-apple",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)"
+  },
+  "tests_toml_counts": {
+    "before": {
+      "included": 11,
+      "excluded": 3,
+      "total": 14
+    },
+    "after": {
+      "included": 11,
+      "excluded": 3,
+      "total": 14
+    }
+  },
+  "stub_check": {
+    "matches_git_head": true,
+    "bats_returncode": 1,
+    "bats_planned": 15,
+    "bats_passed": 0,
+    "bats_failed": 15,
+    "has_unimplemented_message": true
+  },
+  "reference_bats_counts": {
+    "planned": 15,
+    "ran": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0
+  },
+  "validate_one_exercise": {
+    "command": "bin/validate_one_exercise exercises/practice/house",
+    "returncode": 0,
+    "ran": 15,
+    "passed": 15,
+    "failed": 0,
+    "stdout": "Processing house\n1..15\nok 1 verse two - the malt that lay\nok 2 verse three - the rat that ate\nok 3 verse six - the cow with the crumpled horn\nok 4 verse seven - the maiden all forlorn\nok 5 verse eight - the man all tattered and torn\nok 6 verse nine - the priest all shaven and shorn\nok 7 verse 10 - the rooster that crowed in the morn\nok 8 verse 11 - the farmer sowing his corn\nok 9 verse 12 - the horse and the hound and the horn\nok 10 multiple verses\nok 11 full rhyme\nok 12 invalid verse 1\nok 13 invalid verse 2\nok 14 invalid verse 3\nok 15 invalid verse 4\n",
+    "stderr": ""
+  },
+  "smallest_rejecting_input": {
+    "start": 2,
+    "end": 2
+  },
+  "smallest_rejecting_test": "verse two - the malt that lay",
+  "mutations": [
+    {
+      "name": "verse_2_omit_in",
+      "verse": 2,
+      "uuid": "ebc825ac-6e2b-4a5e-9afd-95732191c8da",
+      "rejecting_test": "verse two - the malt that lay",
+      "description": "In single_verse, omit trailing 'in' from verse 2 phrase (i == 1)",
+      "smallest_rejecting_input": {
+        "start": 2,
+        "end": 2
+      },
+      "earlier_verses_preserved": [
+        {
+          "start": 1,
+          "end": 1,
+          "identical": true,
+          "output": "This is the house that Jack built."
+        }
+      ],
+      "original_expected_output": "This is the malt that lay in the house that Jack built.",
+      "mutated_actual_output": "This is the malt that lay the house that Jack built.",
+      "gawk_returncodes": {
+        "original": 0,
+        "mutated": 0
+      },
+      "bats_suite": {
+        "returncode": 1,
+        "planned": 15,
+        "ran": 15,
+        "passed": 4,
+        "failed": 11,
+        "skipped": 0,
+        "detected_by_named_test": true
+      }
+    },
+    {
+      "name": "verse_3_wrong_verb",
+      "verse": 3,
+      "uuid": "1ed8bb0f-edb8-4bd1-b6d4-b64754fe4a60",
+      "rejecting_test": "verse three - the rat that ate",
+      "description": "In single_verse, swap verse 3 verb from 'ate' to 'killed' (i == 2)",
+      "smallest_rejecting_input": {
+        "start": 3,
+        "end": 3
+      },
+      "earlier_verses_preserved": [
+        {
+          "start": 1,
+          "end": 1,
+          "identical": true,
+          "output": "This is the house that Jack built."
+        },
+        {
+          "start": 2,
+          "end": 2,
+          "identical": true,
+          "output": "This is the malt that lay in the house that Jack built."
+        }
+      ],
+      "original_expected_output": "This is the rat that ate the malt that lay in the house that Jack built.",
+      "mutated_actual_output": "This is the rat that killed the malt that lay in the house that Jack built.",
+      "gawk_returncodes": {
+        "original": 0,
+        "mutated": 0
+      },
+      "bats_suite": {
+        "returncode": 1,
+        "planned": 15,
+        "ran": 15,
+        "passed": 5,
+        "failed": 10,
+        "skipped": 0,
+        "detected_by_named_test": true
+      }
+    },
+    {
+      "name": "verse_6_omit_tossed",
+      "verse": 6,
+      "uuid": "6312dc6f-ab0a-40c9-8a55-8d4e582beac4",
+      "rejecting_test": "verse six - the cow with the crumpled horn",
+      "description": "In single_verse, omit 'that tossed' from verse 6 phrase (i == 5)",
+      "smallest_rejecting_input": {
+        "start": 6,
+        "end": 6
+      },
+      "earlier_verses_preserved": [
+        {
+          "start": 1,
+          "end": 1,
+          "identical": true,
+          "output": "This is the house that Jack built."
+        },
+        {
+          "start": 5,
+          "end": 5,
+          "identical": true,
+          "output": "This is the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built."
+        }
+      ],
+      "original_expected_output": "This is the cow with the crumpled horn that tossed the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+      "mutated_actual_output": "This is the cow with the crumpled horn the dog that worried the cat that killed the rat that ate the malt that lay in the house that Jack built.",
+      "gawk_returncodes": {
+        "original": 0,
+        "mutated": 0
+      },
+      "bats_suite": {
+        "returncode": 1,
+        "planned": 15,
+        "ran": 15,
+        "passed": 6,
+        "failed": 9,
+        "skipped": 0,
+        "detected_by_named_test": true
+      }
+    }
+  ],
+  "learner_solution_unchanged": true
+}
