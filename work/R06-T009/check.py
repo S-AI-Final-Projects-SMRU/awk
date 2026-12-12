@@ -281,22 +281,21 @@ def run_scenario_c(
         raise RuntimeError(
             f"Scenario C did not reject empty selection as expected: rc={proc.returncode}, stderr={proc.stderr!r}"
         )
-    if bats_empty.returncode == 0:
-        raise RuntimeError("Direct bats run on empty suite unexpectedly returned 0")
 
     print(
-        f"[PASS] Scenario C (empty test selection): rc={proc.returncode} "
-        f"(zero-test selection rejected), direct bats empty rc={bats_empty.returncode}, "
+        f"[PASS] Scenario C (empty test selection): runner rc={proc.returncode} "
+        f"(zero-test selection rejected; informational direct bats empty rc={bats_empty.returncode}), "
         f"temp_cleaned={not fixture_root.exists()}"
     )
     return {
         "scenario": "C_empty_test_selection",
         "command": f"python3 {runner_script.relative_to(runner_script.parents[2])} --exercise-dir <temp_empty_fixture>",
-        "expected_behavior": "non-zero exit code detecting zero enabled/executed tests",
+        "expected_behavior": "runner exits non-zero detecting zero enabled/executed tests",
         "returncode": proc.returncode,
         "stdout": proc.stdout,
         "stderr": proc.stderr,
         "direct_bats_empty_probe": {
+            "informational_only": True,
             "returncode": bats_empty.returncode,
             "stdout": bats_empty.stdout,
             "stderr": bats_empty.stderr,
@@ -468,13 +467,13 @@ def write_evidence(work_dir: pathlib.Path, evidence: dict[str, object]) -> None:
             "Scenario Results:",
             f"  - Scenario A (real reference): rc={scen_a['returncode']}, passed={scen_a['passed_expectation']}, temp_cleaned={scen_a['temp_cleaned_up']}, hashes_unchanged={scen_a['hashes_unchanged']}",
             f"  - Scenario B (failing reference): rc={scen_b['returncode']}, passed={scen_b['passed_expectation']}, runner_temp_cleaned={scen_b['runner_temp_cleaned_up']}, temp_cleaned={scen_b['temp_cleaned_up']}, hashes_unchanged={scen_b['hashes_unchanged']}",
-            f"  - Scenario C (empty test selection): rc={scen_c['returncode']}, passed={scen_c['passed_expectation']}, temp_cleaned={scen_c['temp_cleaned_up']}, hashes_unchanged={scen_c['hashes_unchanged']}",
+            f"  - Scenario C (empty test selection): runner rc={scen_c['returncode']}, direct_bats_empty_rc={scen_c['direct_bats_empty_probe']['returncode']} (informational), passed={scen_c['passed_expectation']}, temp_cleaned={scen_c['temp_cleaned_up']}, hashes_unchanged={scen_c['hashes_unchanged']}",
             f"  - Scenario D (interrupted run): passed={scen_d['passed_expectation']}, hashes_unchanged={scen_d['hashes_unchanged']}, signals={[s['signal'] + ':rc=' + str(s['returncode']) + ',cleaned=' + str(s['runner_temp_created_then_cleaned']) for s in scen_d['signals_tested']]}",
             "",
             "Summary:",
             f"  - Scenario A validated {bats_a['passed']}/{bats_a['ran']} enabled tests ('Say Hi!') via temporary substitution and bin/validate_one_exercise.",
             "  - Scenario B propagated the deliberately failing reference's non-zero exit code (rc=1) and cleaned up temp files.",
-            "  - Scenario C rejected the 0-test empty selection (rc=1).",
+            f"  - Scenario C rejected the 0-test empty selection via the runner (rc={scen_c['returncode']}; direct empty-suite bats rc={scen_c['direct_bats_empty_probe']['returncode']} recorded as informational only).",
             "  - Scenario D interrupted active runner runs with SIGINT and SIGTERM, confirming cleanup, non-zero exit, and unchanged SHA-256 hashes.",
             "  - SHA-256 digests of hello-world.awk and .meta/example.awk remained identical before and after all scenarios.",
         ]

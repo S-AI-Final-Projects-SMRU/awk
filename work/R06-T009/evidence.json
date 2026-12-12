@@ -2,10 +2,10 @@
   "assignment": "R06-T009",
   "repository": {
     "branch": "R06-T009",
-    "head_commit": "18b4451",
+    "head_commit": "9bc0f63",
     "exercise": "exercises/practice/hello-world"
   },
-  "timestamp_utc": "2026-12-10T05:44:46+00:00",
+  "timestamp_utc": "2026-12-12T16:33:36+00:00",
   "environment": {
     "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
     "machine": "arm64",
@@ -33,7 +33,7 @@
       "command": "python3 tools/course_checks/r06-t009.py --json",
       "expected_behavior": "exit 0 and all enabled cases pass",
       "returncode": 0,
-      "stdout": "{\"exercise_dir\": \"/Users/humaidakram/awk/exercises/practice/hello-world\", \"temp_root\": \"/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t009_iso_1one_4sk\", \"resolved_paths\": {\"solution\": \"hello-world.awk\", \"test\": \"test-hello-world.bats\", \"example\": \".meta/example.awk\"}, \"tests_toml\": {\"included\": 1, \"excluded\": 0, \"total\": 1, \"enabled_descriptions\": [\"Say Hi!\"]}, \"bats\": {\"returncode\": 0, \"planned\": 1, \"ran\": 1, \"passed\": 1, \"failed\": 0, \"skipped\": 0, \"stdout\": \"1..1\\nok 1 Say Hi!\\n\", \"stderr\": \"\"}, \"validate_one_exercise\": {\"command\": \"bin/validate_one_exercise exercises/practice/hello-world\", \"returncode\": 0, \"planned\": 1, \"ran\": 1, \"passed\": 1, \"failed\": 0, \"skipped\": 0, \"stdout\": \"Processing hello-world\\n1..1\\nok 1 Say Hi!\\n\", \"stderr\": \"\"}, \"hashes_before\": {\"hello-world.awk\": \"09d5b62e5a51fa7eaf55e6af4d846f1d3444e7988495ae46d31c5842d438674d\", \".meta/example.awk\": \"33a7c81238a1bb6e0d25b24d00be3048f4d74d042c7a6a356909e2b631861feb\"}, \"hashes_after\": {\"hello-world.awk\": \"09d5b62e5a51fa7eaf55e6af4d846f1d3444e7988495ae46d31c5842d438674d\", \".meta/example.awk\": \"33a7c81238a1bb6e0d25b24d00be3048f4d74d042c7a6a356909e2b631861feb\"}, \"temp_cleaned_up\": true}\n",
+      "stdout": "{\"exercise_dir\": \"/Users/humaidakram/awk/exercises/practice/hello-world\", \"temp_root\": \"/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t009_iso_ee_lbyyo\", \"resolved_paths\": {\"solution\": \"hello-world.awk\", \"test\": \"test-hello-world.bats\", \"example\": \".meta/example.awk\"}, \"tests_toml\": {\"included\": 1, \"excluded\": 0, \"total\": 1, \"enabled_descriptions\": [\"Say Hi!\"]}, \"bats\": {\"returncode\": 0, \"planned\": 1, \"ran\": 1, \"passed\": 1, \"failed\": 0, \"skipped\": 0, \"stdout\": \"1..1\\nok 1 Say Hi!\\n\", \"stderr\": \"\"}, \"validate_one_exercise\": {\"command\": \"bin/validate_one_exercise exercises/practice/hello-world\", \"returncode\": 0, \"planned\": 1, \"ran\": 1, \"passed\": 1, \"failed\": 0, \"skipped\": 0, \"stdout\": \"Processing hello-world\\n1..1\\nok 1 Say Hi!\\n\", \"stderr\": \"\"}, \"hashes_before\": {\"hello-world.awk\": \"09d5b62e5a51fa7eaf55e6af4d846f1d3444e7988495ae46d31c5842d438674d\", \".meta/example.awk\": \"33a7c81238a1bb6e0d25b24d00be3048f4d74d042c7a6a356909e2b631861feb\"}, \"hashes_after\": {\"hello-world.awk\": \"09d5b62e5a51fa7eaf55e6af4d846f1d3444e7988495ae46d31c5842d438674d\", \".meta/example.awk\": \"33a7c81238a1bb6e0d25b24d00be3048f4d74d042c7a6a356909e2b631861feb\"}, \"temp_cleaned_up\": true}\n",
       "stderr": "",
       "tests_toml": {
         "included": 1,
@@ -99,11 +99,12 @@
     "C_empty_test_selection": {
       "scenario": "C_empty_test_selection",
       "command": "python3 tools/course_checks/r06-t009.py --exercise-dir <temp_empty_fixture>",
-      "expected_behavior": "non-zero exit code detecting zero enabled/executed tests",
+      "expected_behavior": "runner exits non-zero detecting zero enabled/executed tests",
       "returncode": 1,
       "stdout": "",
-      "stderr": "[FAIL] Empty test selection: 0 enabled cases in /private/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t009_scen_c_7cjsuavh/hello-world/.meta/tests.toml\n",
+      "stderr": "[FAIL] Empty test selection: 0 enabled cases in /private/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t009_scen_c_dbsbajln/hello-world/.meta/tests.toml\n",
       "direct_bats_empty_probe": {
+        "informational_only": true,
         "returncode": 1,
         "stdout": "1..0\n",
         "stderr": "ERROR: Found no tests. (Try `--allow-empty-suite`?)"
