@@ -1,0 +1,37 @@
+R06-T009 Hello World Isolated Runner Evidence
+=============================================
+
+Execution Metadata:
+  - assignment: R06-T009
+  - branch: R06-T009 (HEAD 9bc0f63)
+  - timestamp_utc: 2026-12-12T16:33:36+00:00
+  - platform: macOS-27.2.1-arm64-arm-64bit-Mach-O (arm64)
+  - python: Python 3.14.7
+  - gawk: GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+  - bats: Bats 1.14.0
+  - jq: jq-1.7.1-apple
+  - bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+
+Dynamic Test Counts (Scenario A):
+  - tests.toml: included=1, excluded=0, total=1
+  - bats: rc=0, planned=1, ran=1, passed=1, failed=0, skipped=0
+  - validate_one_exercise: rc=0, planned=1, ran=1, passed=1, failed=0, skipped=0
+
+Learner Stub Integrity:
+  - matches_git_head=True, bats_rc=1, passed=0, failed=1
+  - all_protected_hashes_unchanged=True
+  - sha256(hello-world.awk): 09d5b62e5a51fa7eaf55e6af4d846f1d3444e7988495ae46d31c5842d438674d
+  - sha256(.meta/example.awk): 33a7c81238a1bb6e0d25b24d00be3048f4d74d042c7a6a356909e2b631861feb
+
+Scenario Results:
+  - Scenario A (real reference): rc=0, passed=True, temp_cleaned=True, hashes_unchanged=True
+  - Scenario B (failing reference): rc=1, passed=True, runner_temp_cleaned=True, temp_cleaned=True, hashes_unchanged=True
+  - Scenario C (empty test selection): runner rc=1, direct_bats_empty_rc=1 (informational), passed=True, temp_cleaned=True, hashes_unchanged=True
+  - Scenario D (interrupted run): passed=True, hashes_unchanged=True, signals=['SIGINT:rc=1,cleaned=True', 'SIGTERM:rc=1,cleaned=True']
+
+Summary:
+  - Scenario A validated 1/1 enabled tests ('Say Hi!') via temporary substitution and bin/validate_one_exercise.
+  - Scenario B propagated the deliberately failing reference's non-zero exit code (rc=1) and cleaned up temp files.
+  - Scenario C rejected the 0-test empty selection via the runner (rc=1; direct empty-suite bats rc=1 recorded as informational only).
+  - Scenario D interrupted active runner runs with SIGINT and SIGTERM, confirming cleanup, non-zero exit, and unchanged SHA-256 hashes.
+  - SHA-256 digests of hello-world.awk and .meta/example.awk remained identical before and after all scenarios.
