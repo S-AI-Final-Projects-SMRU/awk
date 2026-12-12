@@ -1,4 +1,19 @@
 {
+  "git": {
+    "branch": "R06-T004",
+    "head": "1140b06c7c20697abfc959c4dd12e1fdc0e6293c",
+    "merge_base_ref": "upstream/main",
+    "merge_base": "18b445139a09443c823d85c1efef32e1319bb37c",
+    "clean_working_tree": false,
+    "dirty_paths": [
+      " M work/R06-T004/check.py"
+    ]
+  },
+  "file_hashes": {
+    "original_example_sha256": "9ff563564b8cbe1dd265abbb6808c372a397a15272e700faf44b37e6ae4effe3",
+    "refactored_example_sha256": "02a223aaa7c2d04921b818d8d6db0dff1f54a4e87eb625f236eff7ba4109aeeb",
+    "learner_stub_sha256": "f24fb8f97ca628345685ef6e78f349d5cfe86bee162f48c84ce2842abed28552"
+  },
   "tool_versions": {
     "python": "Python 3.14.7",
     "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
@@ -19,7 +34,10 @@
     }
   },
   "stub_check": {
-    "matches_git_head": true,
+    "base_ref": "upstream/main",
+    "merge_base": "18b445139a09443c823d85c1efef32e1319bb37c",
+    "sha256": "f24fb8f97ca628345685ef6e78f349d5cfe86bee162f48c84ce2842abed28552",
+    "matches_merge_base": true,
     "bats_returncode": 1,
     "bats_planned": 9,
     "bats_ran": 9,

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate saddle-points readability refactor and before/after behavior."""
 
+import hashlib
 import json
 import os
 import pathlib
@@ -157,27 +158,87 @@ def run_checked(
     return res
 
 
+def sha256_bytes(data: bytes) -> str:
+    """Return lowercase hexadecimal SHA-256 digest of raw bytes."""
+    return hashlib.sha256(data).hexdigest()
+
+
+def resolve_git_baseline(repo_root: pathlib.Path, env: dict[str, str]) -> dict[str, object]:
+    """Resolve current branch/HEAD, merge-base against main target, and working-tree cleanliness."""
+    head_sha = run_checked(["git", "rev-parse", "HEAD"], cwd=repo_root, env=env).stdout.strip()
+    branch_name = run_checked(
+        ["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=repo_root, env=env
+    ).stdout.strip()
+
+    merge_base_ref = None
+    merge_base_sha = None
+    for candidate in ("upstream/main", "origin/main", "main"):
+        exists = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", candidate],
+            cwd=repo_root,
+            env=env,
+            text=True,
+            capture_output=True,
+        )
+        if exists.returncode != 0:
+            continue
+        mb_res = subprocess.run(
+            ["git", "merge-base", "HEAD", candidate],
+            cwd=repo_root,
+            env=env,
+            text=True,
+            capture_output=True,
+        )
+        if mb_res.returncode == 0:
+            merge_base_ref = candidate
+            merge_base_sha = mb_res.stdout.strip()
+            break
+
+    if not merge_base_ref or not merge_base_sha:
+        raise RuntimeError(
+            "Could not resolve git merge-base against upstream/main, origin/main, or main"
+        )
+
+    status_res = run_checked(["git", "status", "--porcelain"], cwd=repo_root, env=env)
+    dirty_paths = [line for line in status_res.stdout.splitlines() if line]
+    return {
+        "branch": branch_name,
+        "head": head_sha,
+        "merge_base_ref": merge_base_ref,
+        "merge_base": merge_base_sha,
+        "clean_working_tree": len(dirty_paths) == 0,
+        "dirty_paths": dirty_paths,
+    }
+
+
 def verify_unsolved_stub(
     repo_root: pathlib.Path,
     exercise_dir: pathlib.Path,
     solution_rel: pathlib.Path,
     test_rel: pathlib.Path,
     expected_count: int,
+    base_ref: str,
+    merge_base_sha: str,
     env: dict[str, str],
 ) -> dict[str, object]:
-    """Verify learner stub matches git HEAD and fails all Bats tests."""
+    """Verify learner stub matches the merge-base commit and fails all Bats tests."""
     repo_solution_rel = (EXERCISE_REL / solution_rel).as_posix()
-    head_res = subprocess.run(
-        ["git", "show", f"HEAD:{repo_solution_rel}"],
+    base_res = subprocess.run(
+        ["git", "show", f"{merge_base_sha}:{repo_solution_rel}"],
         cwd=repo_root,
         capture_output=True,
     )
-    if head_res.returncode != 0:
-        raise RuntimeError(f"Failed to read HEAD:{repo_solution_rel}: {head_res.stderr.decode()}")
+    if base_res.returncode != 0:
+        raise RuntimeError(
+            f"Failed to read {merge_base_sha}:{repo_solution_rel}: {base_res.stderr.decode()}"
+        )
 
-    matches_head = (exercise_dir / solution_rel).read_bytes() == head_res.stdout
-    if not matches_head:
-        raise RuntimeError(f"Learner stub {repo_solution_rel} differs from git HEAD")
+    working_stub_bytes = (exercise_dir / solution_rel).read_bytes()
+    matches_merge_base = working_stub_bytes == base_res.stdout
+    if not matches_merge_base:
+        raise RuntimeError(
+            f"Learner stub {repo_solution_rel} differs from merge-base {merge_base_sha[:7]} ({base_ref})"
+        )
 
     with tempfile.TemporaryDirectory(prefix="r06_t004_stub_") as tmpdir:
         temp_stub = pathlib.Path(tmpdir) / exercise_dir.name
@@ -206,11 +267,14 @@ def verify_unsolved_stub(
         )
 
     print(
-        f"[PASS] learner stub check: matches git HEAD and fails {counts['failed']}/{expected_count} "
-        f"Bats tests (rc={res.returncode})"
+        f"[PASS] learner stub check: matches merge-base {merge_base_sha[:7]} ({base_ref}) and fails "
+        f"{counts['failed']}/{expected_count} Bats tests (rc={res.returncode})"
     )
     return {
-        "matches_git_head": matches_head,
+        "base_ref": base_ref,
+        "merge_base": merge_base_sha,
+        "sha256": sha256_bytes(working_stub_bytes),
+        "matches_merge_base": matches_merge_base,
         "bats_returncode": res.returncode,
         "bats_planned": counts["planned"],
         "bats_ran": counts["ran"],
@@ -323,16 +387,27 @@ def write_evidence(work_dir: pathlib.Path, evidence: dict[str, object]) -> None:
     """Save structured JSON and plain-text summary evidence files."""
     (work_dir / "evidence.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
+    git_info = evidence["git"]
+    hashes = evidence["file_hashes"]
     before = evidence["tests_toml_counts"]["before"]
     after = evidence["tests_toml_counts"]["after"]
     stub = evidence["stub_check"]
     orig_val = evidence["original_run"]["validate_one_exercise"]
     mod_val = evidence["modified_run"]["validate_one_exercise"]
+    orig_bats = evidence["original_run"]["bats_counts"]
     mod_bats = evidence["modified_run"]["bats_counts"]
 
     lines = [
         "R06-T004 Saddle Points Readability and Validation Evidence",
         "=========================================================",
+        "",
+        "Git Baseline:",
+        f"  - branch: {git_info['branch']} (HEAD {git_info['head']})",
+        f"  - merge_base: {git_info['merge_base']} (via {git_info['merge_base_ref']})",
+        f"  - clean_working_tree: {git_info['clean_working_tree']}",
+        f"  - original example.awk sha256:   {hashes['original_example_sha256']}",
+        f"  - refactored example.awk sha256: {hashes['refactored_example_sha256']}",
+        f"  - learner stub sha256:           {hashes['learner_stub_sha256']}",
         "",
         "Summary of Readability Change:",
         "  - What changed: In exercises/practice/saddle-points/.meta/example.awk, extracted row_maximum(cols),",
@@ -356,17 +431,19 @@ def write_evidence(work_dir: pathlib.Path, evidence: dict[str, object]) -> None:
             f"  - after:  included={after['included']}, excluded={after['excluded']}, total={after['total']}",
             "",
             "Learner Stub Check:",
-            f"  - matches_git_head={stub['matches_git_head']}, bats_returncode={stub['bats_returncode']}, "
-            f"ran={stub['bats_ran']}, passed={stub['bats_passed']}, failed={stub['bats_failed']}, "
-            f"has_unimplemented_message={stub['has_unimplemented_message']}",
+            f"  - matches_merge_base={stub['matches_merge_base']} ({stub['merge_base'][:7]} via {stub['base_ref']}), "
+            f"bats_returncode={stub['bats_returncode']}, ran={stub['bats_ran']}, passed={stub['bats_passed']}, "
+            f"failed={stub['bats_failed']}, has_unimplemented_message={stub['has_unimplemented_message']}",
             "",
             "Validation Script Results:",
+            f"  - original bats suite: planned={orig_bats['planned']}, ran={orig_bats['ran']}, "
+            f"passed={orig_bats['passed']}, failed={orig_bats['failed']}, skipped={orig_bats['skipped']}",
             f"  - original validate_one_exercise: command={orig_val['command']!r}, rc={orig_val['returncode']}, "
             f"passed={orig_val['passed']}/{orig_val['ran']}, failed={orig_val['failed']}",
-            f"  - modified validate_one_exercise: command={mod_val['command']!r}, rc={mod_val['returncode']}, "
-            f"passed={mod_val['passed']}/{mod_val['ran']}, failed={mod_val['failed']}",
             f"  - modified bats suite: planned={mod_bats['planned']}, ran={mod_bats['ran']}, "
             f"passed={mod_bats['passed']}, failed={mod_bats['failed']}, skipped={mod_bats['skipped']}",
+            f"  - modified validate_one_exercise: command={mod_val['command']!r}, rc={mod_val['returncode']}, "
+            f"passed={mod_val['passed']}/{mod_val['ran']}, failed={mod_val['failed']}",
             "",
             "Before-and-After Behavioral Comparison (all enabled cases):",
         ]
@@ -407,25 +484,43 @@ def main() -> int:
             f"Parsed {len(cases)} Bats cases, expected {before_counts['included']} from tests.toml"
         )
 
+    git_info = resolve_git_baseline(repo_root, env)
+    merge_base_sha = str(git_info["merge_base"])
+    merge_base_ref = str(git_info["merge_base_ref"])
+
     original_solution_path = exercise_dir / solution_rel
     original_solution_bytes = original_solution_path.read_bytes()
 
     repo_example_rel = (EXERCISE_REL / example_rel).as_posix()
-    head_example_res = subprocess.run(
-        ["git", "show", f"HEAD:{repo_example_rel}"],
+    base_example_res = subprocess.run(
+        ["git", "show", f"{merge_base_sha}:{repo_example_rel}"],
         cwd=repo_root,
         capture_output=True,
     )
-    if head_example_res.returncode != 0:
-        raise RuntimeError(f"Failed to read HEAD:{repo_example_rel}: {head_example_res.stderr.decode()}")
+    if base_example_res.returncode != 0:
+        raise RuntimeError(
+            f"Failed to read {merge_base_sha}:{repo_example_rel}: {base_example_res.stderr.decode()}"
+        )
 
-    orig_example_bytes = head_example_res.stdout
+    orig_example_bytes = base_example_res.stdout
     mod_example_bytes = (exercise_dir / example_rel).read_bytes()
     if orig_example_bytes == mod_example_bytes:
-        raise RuntimeError("Modified example.awk is byte-identical to git HEAD; expected readability refactor")
+        raise RuntimeError(
+            f"Refactored example.awk is byte-identical to merge-base {merge_base_sha[:7]} ({merge_base_ref}); "
+            "expected readability refactor"
+        )
 
     tool_versions = get_tool_versions(env)
-    stub_check = verify_unsolved_stub(repo_root, exercise_dir, solution_rel, test_rel, len(cases), env)
+    stub_check = verify_unsolved_stub(
+        repo_root,
+        exercise_dir,
+        solution_rel,
+        test_rel,
+        len(cases),
+        merge_base_ref,
+        merge_base_sha,
+        env,
+    )
 
     orig_run = run_reference_suite(
         "original", orig_example_bytes, repo_root, exercise_dir, solution_rel, test_rel, cases, env
@@ -472,6 +567,12 @@ def main() -> int:
         raise RuntimeError("Learner solution file was modified unexpectedly")
 
     evidence = {
+        "git": git_info,
+        "file_hashes": {
+            "original_example_sha256": sha256_bytes(orig_example_bytes),
+            "refactored_example_sha256": sha256_bytes(mod_example_bytes),
+            "learner_stub_sha256": sha256_bytes(original_solution_bytes),
+        },
         "tool_versions": tool_versions,
         "tests_toml_counts": {"before": before_counts, "after": after_counts},
         "stub_check": stub_check,
@@ -484,7 +585,7 @@ def main() -> int:
             "validate_one_exercise": mod_run["validate_one_exercise"],
         },
         "before_after_comparison": comparison,
-        "learner_solution_unchanged": True,
+        "learner_solution_unchanged": original_solution_path.read_bytes() == original_solution_bytes,
     }
     write_evidence(work_dir, evidence)
     print(f"[PASS] before/after comparison: all {len(comparison)} enabled cases match identically")

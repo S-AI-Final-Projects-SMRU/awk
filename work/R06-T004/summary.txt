@@ -1,6 +1,14 @@
 R06-T004 Saddle Points Readability and Validation Evidence
 =========================================================
 
+Git Baseline:
+  - branch: R06-T004 (HEAD 1140b06c7c20697abfc959c4dd12e1fdc0e6293c)
+  - merge_base: 18b445139a09443c823d85c1efef32e1319bb37c (via upstream/main)
+  - clean_working_tree: False
+  - original example.awk sha256:   9ff563564b8cbe1dd265abbb6808c372a397a15272e700faf44b37e6ae4effe3
+  - refactored example.awk sha256: 02a223aaa7c2d04921b818d8d6db0dff1f54a4e87eb625f236eff7ba4109aeeb
+  - learner stub sha256:           f24fb8f97ca628345685ef6e78f349d5cfe86bee162f48c84ce2842abed28552
+
 Summary of Readability Change:
   - What changed: In exercises/practice/saddle-points/.meta/example.awk, extracted row_maximum(cols),
     renamed ambiguous variables (Cols -> num_cols, ColsMinimum -> col_min, RowsMaximum -> row_max, i -> col),
@@ -22,12 +30,13 @@ tests.toml Counts:
   - after:  included=9, excluded=0, total=9
 
 Learner Stub Check:
-  - matches_git_head=True, bats_returncode=1, ran=9, passed=0, failed=9, has_unimplemented_message=True
+  - matches_merge_base=True (18b4451 via upstream/main), bats_returncode=1, ran=9, passed=0, failed=9, has_unimplemented_message=True
 
 Validation Script Results:
+  - original bats suite: planned=9, ran=9, passed=9, failed=0, skipped=0
   - original validate_one_exercise: command='bin/validate_one_exercise exercises/practice/saddle-points', rc=0, passed=9/9, failed=0
-  - modified validate_one_exercise: command='bin/validate_one_exercise exercises/practice/saddle-points', rc=0, passed=9/9, failed=0
   - modified bats suite: planned=9, ran=9, passed=9, failed=0, skipped=0
+  - modified validate_one_exercise: command='bin/validate_one_exercise exercises/practice/saddle-points', rc=0, passed=9/9, failed=0
 
 Before-and-After Behavioral Comparison (all enabled cases):
   - Can identify single saddle point: input=[9 8 7 | 5 3 2 | 6 6 7] expected=[2 1] orig=[2 1] mod=[2 1] match=True
