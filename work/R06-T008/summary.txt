@@ -1,0 +1,44 @@
+R06-T008 Rectangles Metadata and Runner Evidence
+================================================
+
+Repository & Environment:
+  - branch: R06-T008 (HEAD 18b4451)
+  - exercise: exercises/practice/rectangles
+  - platform: macOS-27.2.1-arm64-arm-64bit-Mach-O (arm64, cpus=10)
+  - python: Python 3.14.7
+  - gawk: GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+  - bats: Bats 1.14.0
+  - jq: jq-1.7.1-apple
+  - bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+
+Declared Metadata Paths (.meta/config.json):
+  - files.solution: ['rectangles.awk']
+  - files.test: ['test-rectangles.bats']
+  - files.example: ['.meta/example.awk']
+
+Negative Metadata Fixtures:
+  - missing_reference_file (files.example=['.meta/missing-example.awk']): rejected=True (files.example: declared file does not exist: '.meta/missing-example.awk' (resolved /private/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t008_neg_missing_reference_file_s1nuv575/rectangles/.meta/missing-example.awk))
+  - missing_test_file (files.test=['missing-test-rectangles.bats']): rejected=True (files.test: declared file does not exist: 'missing-test-rectangles.bats' (resolved /private/var/folders/1v/m6mwtnk565n7srjlf75mz6440000gn/T/r06_t008_neg_missing_test_file_ebiccrb2/rectangles/missing-test-rectangles.bats))
+  - outside_exercise_path (files.solution=['../outside-solution.awk']): rejected=True (files.solution: parent traversal '..' rejected: '../outside-solution.awk')
+
+tests.toml Counts:
+  - before: included=14, excluded=0, total=14
+  - after:  included=14, excluded=0, total=14
+
+Learner Stub Check:
+  - matches_git_head=True, bats_returncode=1, ran=14, passed=0, failed=14, has_unimplemented_message=True
+
+Reference Validation (in temporary copy):
+  - bats: planned=14, ran=14, passed=14, failed=0, skipped=0
+  - validate_one_exercise: command='bin/validate_one_exercise exercises/practice/rectangles', rc=0, passed=14/14, failed=0
+
+Named Canonical Cases:
+  - no rows: input='' expected='0' actual='0' rc=0 matches=True
+  - no columns: input='\n' expected='0' actual='0' rc=0 matches=True
+  - no rectangles: input=' \n' expected='0' actual='0' rc=0 matches=True
+
+Summary:
+  - Real .meta/config.json paths resolve inside exercises/practice/rectangles and exist.
+  - All 3 negative metadata fixtures failed for the intended reasons.
+  - All 14/14 enabled tests and bin/validate_one_exercise (14/14) passed.
+  - Learner stub rectangles.awk remains unchanged and unsolved.
