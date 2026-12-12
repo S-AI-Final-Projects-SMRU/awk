@@ -1,0 +1,46 @@
+R06-T005 Run-Length-Encoding Scaling and Validation Evidence
+==========================================================
+
+Environment & Tool Versions:
+  - platform: macOS-27.2.1-arm64-arm-64bit-Mach-O (arm64, cpus=10)
+  - python: Python 3.14.7
+  - gawk: GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)
+  - bats: Bats 1.14.0
+  - jq: jq-1.7.1-apple
+  - bash: GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)
+
+tests.toml Counts:
+  - before: included=13, excluded=0, total=13
+  - after:  included=13, excluded=0, total=13
+
+Learner Stub Check:
+  - matches_git_head=True, bats_returncode=1, ran=13, passed=0, failed=13, has_unimplemented_message=True
+
+Reference Validation (before timing):
+  - bats: planned=13, ran=13, passed=13, failed=0, skipped=0
+  - validate_one_exercise: command='bin/validate_one_exercise exercises/practice/run-length-encoding', rc=0, passed=13/13, failed=0
+
+Encoder Scaling Benchmarks (gawk -f run-length-encoding.awk -v type=encode):
+  - startup_baseline_0 (N=0 chars, 7 reps):
+    * input_pattern='AABBBCCCC ' x 0, expected_len=0
+    * timings_ms=[5.983, 5.604, 5.334, 5.305, 5.284, 5.147, 5.225]
+    * median_ms=5.305, incremental_over_startup_ms=0.0, correct=True
+  - small_1000 (N=1000 chars, 7 reps):
+    * input_pattern='AABBBCCCC ' x 100, expected_len=700
+    * timings_ms=[6.075, 5.973, 8.018, 5.771, 5.441, 5.292, 5.151]
+    * median_ms=5.771, incremental_over_startup_ms=0.466, correct=True
+  - medium_10000 (N=10000 chars, 7 reps):
+    * input_pattern='AABBBCCCC ' x 1000, expected_len=7000
+    * timings_ms=[9.384, 9.284, 9.466, 9.222, 9.343, 9.15, 9.253]
+    * median_ms=9.284, incremental_over_startup_ms=3.979, correct=True
+  - large_100000 (N=100000 chars, 7 reps):
+    * input_pattern='AABBBCCCC ' x 10000, expected_len=70000
+    * timings_ms=[47.03, 48.527, 47.524, 47.65, 47.717, 47.327, 48.717]
+    * median_ms=47.65, incremental_over_startup_ms=42.345, correct=True
+
+Summary:
+  - encoder() scans FPAT='.' fields in a single O(N) loop and streams output via printf without
+    string concatenation, keeping extra working memory O(1).
+  - At N=1,000 chars, process startup (~5 ms on macOS) dominates; by N=10,000 and N=100,000,
+    incremental time above the N=0 baseline grows approximately proportionally to N.
+  - All 13 enabled Bats tests and bin/validate_one_exercise pass; learner stub remains untouched.

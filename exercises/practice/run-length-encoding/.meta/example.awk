@@ -16,6 +16,8 @@ BEGIN {
     }
 }
 
+# O(NF) time, O(1) extra working state: single pass over FPAT="." character fields
+# streaming runs with printf (no string concatenation); NF == 0 skips execution.
 function encoder(    i, n, prev) {
     for (i = 1; i <= NF; i++) {
         if ($i == prev) {

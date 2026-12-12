@@ -1,0 +1,143 @@
+{
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10
+  },
+  "tool_versions": {
+    "python": "Python 3.14.7",
+    "gawk": "GNU Awk 5.4.2, API 4.1, PMA Avon 8-g1, (GNU MPFR 4.2.2, GNU MP 6.3.0)",
+    "bats": "Bats 1.14.0",
+    "jq": "jq-1.7.1-apple",
+    "bash": "GNU bash, version 5.3.20(1)-release (aarch64-apple-darwin27.0.0)"
+  },
+  "tests_toml_counts": {
+    "before": {
+      "included": 13,
+      "excluded": 0,
+      "total": 13
+    },
+    "after": {
+      "included": 13,
+      "excluded": 0,
+      "total": 13
+    }
+  },
+  "stub_check": {
+    "matches_git_head": true,
+    "bats_returncode": 1,
+    "bats_planned": 13,
+    "bats_ran": 13,
+    "bats_passed": 0,
+    "bats_failed": 13,
+    "has_unimplemented_message": true
+  },
+  "reference_bats_counts": {
+    "planned": 13,
+    "ran": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+  },
+  "validate_one_exercise": {
+    "command": "bin/validate_one_exercise exercises/practice/run-length-encoding",
+    "returncode": 0,
+    "ran": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "stdout": "Processing run-length-encoding\n1..13\nok 1 encode empty string\nok 2 encode single characters only are encoded without count\nok 3 encode string with no single characters\nok 4 encode single characters mixed with repeated characters\nok 5 encode multiple whitespace mixed in string\nok 6 encode lowercase characters\nok 7 decode empty string\nok 8 decode single characters only\nok 9 decode string with no single characters\nok 10 decode single characters with repeated characters\nok 11 decode multiple whitespace mixed in string\nok 12 decode lowercase string\nok 13 consistency encode followed by decode gives original string\n",
+    "stderr": ""
+  },
+  "benchmarks": [
+    {
+      "label": "startup_baseline_0",
+      "input_size_chars": 0,
+      "unit_pattern": "AABBBCCCC ",
+      "unit_repeats": 0,
+      "input_preview": "",
+      "expected_preview": "",
+      "expected_output_len": 0,
+      "repetitions": 7,
+      "timings_ms": [
+        5.983,
+        5.604,
+        5.334,
+        5.305,
+        5.284,
+        5.147,
+        5.225
+      ],
+      "median_ms": 5.305,
+      "all_repetitions_correct": true,
+      "incremental_over_startup_ms": 0.0
+    },
+    {
+      "label": "small_1000",
+      "input_size_chars": 1000,
+      "unit_pattern": "AABBBCCCC ",
+      "unit_repeats": 100,
+      "input_preview": "AABBBCCCC AABBBCCCC AABBBCCCC ...",
+      "expected_preview": "2A3B4C 2A3B4C 2A3B4C 2A3B4C 2A...",
+      "expected_output_len": 700,
+      "repetitions": 7,
+      "timings_ms": [
+        6.075,
+        5.973,
+        8.018,
+        5.771,
+        5.441,
+        5.292,
+        5.151
+      ],
+      "median_ms": 5.771,
+      "all_repetitions_correct": true,
+      "incremental_over_startup_ms": 0.466
+    },
+    {
+      "label": "medium_10000",
+      "input_size_chars": 10000,
+      "unit_pattern": "AABBBCCCC ",
+      "unit_repeats": 1000,
+      "input_preview": "AABBBCCCC AABBBCCCC AABBBCCCC ...",
+      "expected_preview": "2A3B4C 2A3B4C 2A3B4C 2A3B4C 2A...",
+      "expected_output_len": 7000,
+      "repetitions": 7,
+      "timings_ms": [
+        9.384,
+        9.284,
+        9.466,
+        9.222,
+        9.343,
+        9.15,
+        9.253
+      ],
+      "median_ms": 9.284,
+      "all_repetitions_correct": true,
+      "incremental_over_startup_ms": 3.979
+    },
+    {
+      "label": "large_100000",
+      "input_size_chars": 100000,
+      "unit_pattern": "AABBBCCCC ",
+      "unit_repeats": 10000,
+      "input_preview": "AABBBCCCC AABBBCCCC AABBBCCCC ...",
+      "expected_preview": "2A3B4C 2A3B4C 2A3B4C 2A3B4C 2A...",
+      "expected_output_len": 70000,
+      "repetitions": 7,
+      "timings_ms": [
+        47.03,
+        48.527,
+        47.524,
+        47.65,
+        47.717,
+        47.327,
+        48.717
+      ],
+      "median_ms": 47.65,
+      "all_repetitions_correct": true,
+      "incremental_over_startup_ms": 42.345
+    }
+  ],
+  "learner_solution_unchanged": true
+}
